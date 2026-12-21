@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Société d'Escrime de Thionville</title>
+<meta name="claude:search" content="Site du club d'escrime de Thionville (SET) : horaires, inscription et tarifs, calendrier des compétitions, règlement intérieur, partenaires, contact.">
+<meta name="description" content="Société d'Escrime de Thionville : sabre et épée, cours pour tous les âges au Centre multisports de La Milliaire.">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(fonts/montserrat-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(fonts/montserrat-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format("woff2")}
+:root{--rd:#C8240A;--yl:#FEC64C;--grad:linear-gradient(90deg,#C8240A,#FC8828,#FEC64C);--or:#FC8828;--or-t:#C8240A;--nr:#111111;--bl:#fff;--gr:#E8E8E8;--gr2:#F5F5F5;--tx:#1b1b1b;--mut:#595959;
+--h:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--b:Montserrat,system-ui,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:400 16px/1.65 var(--b);color:var(--tx);background:var(--bl);-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--or-t);text-underline-offset:3px}
+a:hover{color:var(--nr)}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+h1,h2,h3{font-family:var(--h);font-weight:800;text-transform:uppercase;line-height:1.05;margin:0 0 .5em;letter-spacing:.01em}
+h1{font-size:clamp(2.4rem,9vw,4.4rem)}
+h2{font-size:clamp(1.8rem,6vw,2.6rem)}
+h3{font-size:1.45rem;font-weight:700}
+p{margin:0 0 1em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:var(--rd);color:#fff;padding:10px 16px;z-index:100;font-weight:700}
+.skip:focus{left:0}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:#fff;border-top:6px solid;border-image:var(--grad) 1;border-bottom:1px solid #eee}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand img{height:42px;width:auto}
+.burger{background:none;border:2px solid #111;color:#111;background:#fff;border-radius:8px;padding:0 14px;height:42px;font:700 1rem var(--b);cursor:pointer}
+nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #eee;padding:8px 20px 16px;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+nav.main.open{display:block}
+nav.main a{display:block;color:#111;text-decoration:none;font:700 .95rem var(--b);text-transform:uppercase;letter-spacing:.06em;padding:13px 4px;border-bottom:1px solid #eee}
+nav.main a[aria-current=page]{color:var(--rd)}
+nav.main a.cta{background:var(--rd);color:#fff;text-align:center;border-radius:8px;margin-top:12px;border:0}
+@media(min-width:960px){
+ .burger{display:none}
+ nav.main{display:flex!important;position:static;padding:0;border:0;box-shadow:none;background:none;gap:2px;align-items:center}
+ nav.main a{border:0;padding:8px 7px;font-size:.7rem;white-space:nowrap;letter-spacing:.04em}
+ nav.main a.cta{margin:0 0 0 6px;padding:9px 14px}
+ nav.main a:hover{color:var(--rd)}
+ nav.main a.cta:hover{color:#fff;background:#111}
+}
+
+/* pages */
+.page{display:none}
+.page.on{display:block}
+.hero{background:linear-gradient(180deg,#fff 0,#FFF3E4 100%);color:#111;position:relative;overflow:hidden}
+.hero .wrap{padding-top:40px;padding-bottom:44px;position:relative}
+.hero .tag{display:inline-block;color:var(--rd);font:700 .75rem var(--b);letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{max-width:12ch}
+.hero h1 .g{background:linear-gradient(90deg,#C8240A,#FC8828);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero p.lead{font-size:1.05rem;max-width:36ch;color:#333}
+.chipline{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chipline span{background:#fff;border:1px solid #eadfd2;border-radius:999px;padding:5px 12px;font:600 .78rem var(--b);color:#444}
+.hero-logo{margin-top:26px}
+.hero-logo img{width:min(100%,460px);border-radius:16px;box-shadow:0 14px 40px rgba(200,36,10,.15);margin:0 auto}
+@media(min-width:760px){.hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding-top:64px;padding-bottom:64px}.hero-logo{margin:0}}
+.pagehead{background:var(--nr);color:#fff;border-bottom:6px solid;border-image:var(--grad) 1}
+.pagehead .wrap{padding-top:34px;padding-bottom:30px}
+.pagehead h1{font-size:clamp(2.2rem,8vw,3.6rem);margin:0}
+.pagehead p{margin:.5em 0 0;color:#d6d6d6;max-width:60ch}
+.btn{display:inline-block;background:var(--rd);color:#fff;font:700 .9rem var(--b);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;padding:14px 22px;border-radius:999px;border:2px solid var(--rd);cursor:pointer}
+.btn:hover{background:#111;color:#fff;border-color:#111}
+.btn.alt{background:#fff;color:#111;border-color:#111}
+.btn.alt:hover{background:#111;color:#fff}
+.btn.dk{background:var(--rd);color:#fff;border-color:var(--rd)}
+.btn.dk:hover{background:#111;color:#fff;border-color:#111}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+section.blk{padding:46px 0}
+section.blk.alt{background:var(--gr2)}
+.kick{font:700 .74rem var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--or-t);margin-bottom:8px}
+.grid{display:grid;gap:16px}
+@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid var(--gr);border-radius:12px;padding:22px}
+.card.dk{background:var(--nr);color:#fff;border-color:var(--nr)}
+.card.dk a{color:var(--or)}
+.card h3{margin-bottom:.3em}
+.card.or{background:var(--or);color:#000;border-color:var(--or)}
+.card.or a{color:#000;font-weight:700}
+.quick{display:grid;gap:12px;margin-top:-26px;position:relative;z-index:5}
+@media(min-width:700px){.quick{grid-template-columns:repeat(3,1fr)}}
+.quick a{display:block;background:#fff;border:1px solid var(--gr);border-top:5px solid var(--rd);border-radius:10px;padding:18px;text-decoration:none;color:var(--tx);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.quick a b{display:block;font:800 1.5rem var(--h);text-transform:uppercase;color:#000}
+.quick a span{font-size:.9rem;color:var(--mut)}
+.quick a:hover{border-top-color:var(--or)}
+.photo{border-radius:12px;overflow:hidden;border:1px solid var(--gr)}
+.photo img{width:100%}
+figure{margin:0}
+figcaption{font-size:.85rem;color:var(--mut);padding:8px 2px}
+.note{background:var(--gr2);border-left:5px solid var(--or);padding:14px 18px;border-radius:0 8px 8px 0;margin:0 0 1.2em;font-size:.95rem}
+.sep{height:6px;background:var(--grad);border:0;margin:0}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--gr);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:#fff}
+th{background:var(--nr);color:#fff;text-align:left;font:700 .75rem var(--b);letter-spacing:.08em;text-transform:uppercase;padding:11px 12px;white-space:nowrap}
+td{padding:11px 12px;border-top:1px solid var(--gr);vertical-align:top}
+tr.past td{color:#8a8a8a}
+td.num{white-space:nowrap;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{border:2px solid #111;background:#fff;color:#111;border-radius:999px;padding:8px 16px;font:700 .85rem var(--b);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--rd);border-color:var(--rd);color:#fff}
+.cat{display:inline-block;background:#111;color:#fff;border-radius:4px;padding:2px 8px;font:700 .75rem var(--b)}
+
+/* planning */
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.day{flex:1 0 auto;border:2px solid #111;background:#fff;color:#111;padding:10px 18px;border-radius:10px;font:800 1.15rem var(--h);text-transform:uppercase;cursor:pointer}
+.day[aria-pressed=true]{background:#111;color:#fff}
+.slot{display:grid;grid-template-columns:104px 1fr;gap:14px;background:#fff;border:1px solid var(--gr);border-left:6px solid var(--rd);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.slot .t{font:800 1.25rem/1.15 var(--h)}
+.slot .n{font-weight:700}
+.slot small{display:block;color:var(--mut)}
+.slot.deb{border-left-color:#111;background:var(--gr2)}
+.sm{display:inline-block;background:#111;color:#fff;border-radius:4px;font:700 .68rem var(--b);padding:2px 7px;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle;margin-left:6px}
+.planall{display:grid;gap:14px}
+@media(min-width:900px){.planall{grid-template-columns:repeat(4,1fr)}.days{display:none}}
+.col h3{background:#111;color:#fff;padding:8px 12px;border-radius:8px;margin-bottom:10px}
+@media(max-width:899px){.planall{display:block}.col{display:none}.col.on{display:block}.col h3{display:none}}
+@media(min-width:900px){.col{display:block!important}.slot{grid-template-columns:1fr}}
+
+/* tarifs */
+.price{display:grid;gap:12px}
+@media(min-width:700px){.price{grid-template-columns:repeat(2,1fr)}}
+.pr{background:#fff;border:1px solid var(--gr);border-radius:12px;padding:18px 20px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.pr b{display:block}
+.pr small{color:var(--mut)}
+.pr .am{font:800 2rem/1 var(--h);white-space:nowrap}
+.pr .am small{font:600 .75rem var(--b);display:block;text-align:right}
+.pr.first{background:var(--or);border-color:var(--or)}
+.pr.first small{color:#000}
+
+/* accordion / art */
+details{border:1px solid var(--gr);border-radius:10px;background:#fff;margin-bottom:10px}
+summary{cursor:pointer;padding:16px 18px;font:700 1rem var(--b);list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:800 1.4rem/1 var(--h);color:var(--or-t)}
+details[open] summary::after{content:"–"}
+details[open] summary{border-bottom:1px solid var(--gr)}
+details .in{padding:14px 18px 6px}
+.ex{display:grid;gap:14px;margin:0 0 26px;padding-bottom:22px;border-bottom:1px solid var(--gr)}
+@media(min-width:700px){.ex{grid-template-columns:260px 1fr}}
+.ex .im{display:grid;gap:8px;align-content:start}
+.ex .im img{border-radius:8px;border:1px solid var(--gr);width:100%}
+.ex h3{margin-bottom:.3em}
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.sub a{padding:10px 16px;border:2px solid #111;border-radius:999px;text-decoration:none;color:#111;font:700 .85rem var(--b)}
+.sub a[aria-current=true]{background:#111;color:#fff}
+.dl{display:grid;gap:10px}
+.dl a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff;border:1px solid var(--gr);border-radius:10px;padding:14px 16px;text-decoration:none;color:#111;font-weight:600}
+.dl a::after{content:"PDF ↗";font:700 .7rem var(--b);letter-spacing:.08em;background:var(--rd);color:#fff;border-radius:4px;padding:4px 8px;white-space:nowrap}
+.dl a.ext::after{content:"Lien ↗"}
+.dl a:hover{border-color:var(--rd)}
+ol.art{padding-left:1.2em}
+ol.art li{margin-bottom:.6em}
+.partners{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.partners{grid-template-columns:repeat(4,1fr)}}
+.pt{background:#fff;border:1px solid var(--gr);border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px;text-align:center;text-decoration:none;color:#111}
+.pt img{max-height:70px;width:auto;object-fit:contain}
+.pt span{font:700 .85rem var(--b)}
+a.pt:hover{border-color:var(--or)}
+.pt.txt span{font:800 1.3rem/1.1 var(--h);text-transform:uppercase}
+.pt.txt small{color:var(--mut);font-size:.78rem}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 16px;font-size:.82rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.slot.k-lor{border-left-color:#8E2DA8;background:#F6EAFA}.k-lor .t{color:#6B1D80}
+.slot.k-cha{border-left-color:#2E8B3D;background:#E7F5E9}.k-cha .t{color:#1F6B2B}
+.slot.k-fra{border-left-color:#E5A100;background:#FFF4D6}.k-fra .t{color:#8A5F00}
+.slot.k-mou{border-left-color:#D6336C;background:#FDE9F1}.k-mou .t{color:#A3194E}
+.slot.k-deb{border-left-color:#0A7BC4;background:#E3F2FC}.k-deb .t{color:#075D95}
+.slot.k-sco{border-left-color:#E0734A;background:#FDEBE3}.k-sco .t{color:#A8461F}
+.slot.k-epe{border-left-color:#1F3A93;background:#E6EBFA}.k-epe .t{color:#1F3A93}
+.slot.k-loi{border-left-color:#8A4B16;background:#F3E7DC}.k-loi .t{color:#6B3A10}
+.k-lor i{background:#8E2DA8}.k-cha i{background:#2E8B3D}.k-fra i{background:#E5A100}.k-deb i{background:#0A7BC4}.k-sco i{background:#E0734A}.k-mou i{background:#D6336C}.k-epe i{background:#1F3A93}.k-loi i{background:#8A4B16}
+.legend .k-lor,.legend .k-cha,.legend .k-fra,.legend .k-mou,.legend .k-deb,.legend .k-sco,.legend .k-epe,.legend .k-loi{background:none;border:0;padding:0}
+.ev{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;background:#fff;border:1px solid var(--gr);border-left:6px solid var(--rd);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.ev.past{border-left-color:#bbb;opacity:.7}
+.ev .d{font:800 1.2rem/1.15 var(--h);text-transform:uppercase}
+.ev .n{font-weight:700}
+.ev .l{color:var(--mut);font-size:.9rem}
+.eb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.eb-b{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--rd);color:var(--rd);background:#fff;border-radius:999px;padding:6px 12px;font:700 .72rem var(--b);text-transform:uppercase;letter-spacing:.05em;text-decoration:none;cursor:pointer}.eb-b:hover{background:var(--rd);color:#fff}.eb-det{display:none}@media(max-width:720px){.eb .eb-b{display:none}.eb .eb-b.eb-det{display:inline-flex}}
+.cstage{position:relative;width:300px;height:300px;max-width:100%;margin:0 auto 12px;overflow:hidden;background:#222;border-radius:12px;touch-action:none;cursor:grab}.cstage img{position:absolute;max-width:none;user-select:none;-webkit-user-select:none;pointer-events:none}.cring{position:absolute;left:30px;top:30px;width:240px;height:240px;border-radius:50%;box-shadow:0 0 0 400px rgba(0,0,0,.6);border:2px solid #fff;pointer-events:none}.czoom{display:flex;gap:8px;align-items:center;margin-bottom:14px}.czoom input{flex:1}
+.sheet{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}.sheet .pn{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:20px 20px 28px;max-height:85vh;overflow:auto}@media(min-width:721px){.sheet{align-items:center}.sheet .pn{border-radius:18px}}.sheet h3{margin:0 0 4px}.sheet .sub{color:var(--mut);margin-bottom:12px}.sheet .sec{font:800 .72rem var(--b);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:14px 0 6px}.sheet .lk{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--gr);border-radius:10px;padding:12px 14px;margin-bottom:8px;color:var(--nr);text-decoration:none;font-weight:700}.sheet .lk:hover{border-color:var(--rd);color:var(--rd)}
+.regs{margin-top:10px;display:grid;gap:8px}.reg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--gr);padding-top:8px}.reg>span:first-child{flex:1 1 150px}.mini.ok{background:var(--rd);color:#fff;border-color:var(--rd)}.tabs.sub{margin-top:-8px}.tabs.sub .tab{font-size:.8rem}.crit .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}.crit .cgrid b{display:block;margin-bottom:6px}.crit .cb{display:block;margin:4px 0}.crit details{margin-top:6px}.crit summary{cursor:pointer;font-size:.85rem;color:var(--mut)}
+.ev .cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+@media(max-width:600px){.ev{grid-template-columns:1fr}}
+.mois{font:800 1.3rem var(--h);text-transform:uppercase;color:var(--rd);margin:22px 0 10px}
+.staff{display:grid;gap:14px}
+@media(min-width:600px){.staff{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.staff{grid-template-columns:repeat(4,1fr)}}
+.pers{background:#fff;border:1px solid var(--gr);border-radius:12px;padding:18px;text-align:center}
+.av{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font:800 1.7rem var(--h);overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}.av.sm{width:48px;height:48px;margin:0;font-size:1rem;flex:none}.phc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:190px}label.fb{cursor:pointer;display:inline-block}.note.imp ul{margin:6px 0 0 18px}
+.pers b{display:block;font-size:1rem}
+.pers small{color:var(--mut)}
+.pers.todo b{color:var(--mut);font-weight:600;font-style:italic}
+.shop{display:grid;gap:14px}
+@media(min-width:600px){.shop{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.shop{grid-template-columns:repeat(3,1fr)}}
+.prod{background:#fff;border:1px solid var(--gr);border-radius:12px;overflow:hidden}
+.prod .ph{aspect-ratio:4/3;background:linear-gradient(135deg,#FFF3E4,#FDE0C8);display:flex;align-items:center;justify-content:center;color:var(--rd);font:800 1.1rem var(--h);text-transform:uppercase;letter-spacing:.06em}
+.prod .in{padding:16px}
+.prod h3{margin-bottom:.2em}
+.prod .pc{color:var(--mut);font-size:.9rem}
+.login{max-width:420px;margin:0 auto}
+.login label{display:block;font:700 .85rem var(--b);margin:14px 0 6px}
+.login input{width:100%;padding:13px 14px;border:2px solid #111;border-radius:10px;font:400 1rem var(--b)}
+.lock{display:inline-block;background:#111;color:#fff;border-radius:999px;padding:3px 10px;font:700 .7rem var(--b);letter-spacing:.08em;text-transform:uppercase}
+.demo{background:#111;color:#fff;font-size:.82rem;padding:8px 20px;text-align:center}
+.demo button{margin-left:10px;background:var(--or);border:0;border-radius:999px;padding:4px 12px;font:700 .75rem var(--b);cursor:pointer}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 20px;padding-bottom:4px;border-bottom:2px solid var(--gr)}
+.tab{flex:0 0 auto;border:0;background:none;padding:12px 16px;font:700 .85rem var(--b);cursor:pointer;color:#444;border-bottom:4px solid transparent;margin-bottom:-6px}
+.tab[aria-selected=true]{color:#000;border-bottom-color:var(--rd)}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:10px 0}
+.fl{font:700 .75rem var(--b);display:grid;gap:5px;color:#444}
+input,select{font:400 .95rem var(--b)}
+.form input,.form select,table.ed input,table.ed select,.buy input,.buy select,#af{width:100%;border:1px solid #cfcfcf;border-radius:8px;padding:9px 10px;background:#fff;color:#111}
+table.ed td{padding:8px}
+table.ed{min-width:1250px}.tw:has(input[data-urls]):not(:has(.ect)) table.ed{min-width:1900px}table.ed select{min-width:120px}table.ed td:last-child{min-width:110px}table.ed .cb{white-space:nowrap}
+.cb{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;margin:2px 8px 2px 0}
+.cb input{width:auto}
+.cb.big{font-size:.95rem;margin-right:16px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bd{border-radius:999px;padding:4px 10px;font:700 .72rem var(--b);background:#eee}
+.bd.ok{background:#DFF3E3;color:#175C25}.bd.ko{background:#FFE1D6;color:#9B260E}
+.hint{font-size:.82rem;color:var(--mut);margin:8px 0 0}
+.mini{border:1px solid #999;background:#fff;border-radius:6px;padding:5px 10px;font:700 .72rem var(--b);cursor:pointer}
+.mini:hover{background:#111;color:#fff}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.kpi{background:#111;color:#fff;border-radius:12px;padding:18px;border-bottom:4px solid var(--or)}
+.kpi b{display:block;font:800 2.2rem/1 var(--h)}
+.kpi small{color:#ccc}
+.buy{display:grid;grid-template-columns:1fr 70px auto;gap:6px;margin-top:10px}
+.buy .btn{padding:9px 14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#111;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;z-index:99;transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.logins{display:grid;gap:12px;margin-top:14px}
+footer{background:var(--nr);color:#d8d8d8;border-top:6px solid;border-image:var(--grad) 1;padding:36px 0 24px;font-size:.92rem}
+footer .grid{gap:22px}
+@media(min-width:760px){footer .g3{grid-template-columns:1.2fr 1fr 1fr}}
+footer img{height:56px;width:auto;margin-bottom:12px}
+footer a{color:#fff}
+footer h4{font:800 1.1rem var(--h);text-transform:uppercase;color:var(--or);margin:0 0 8px;letter-spacing:.06em}
+footer .legal{border-top:1px solid #333;margin-top:26px;padding-top:16px;font-size:.8rem;color:#9a9a9a}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.cgfr{width:100%;border:0;min-height:780px;display:block;background:transparent;border-radius:12px}
+
+@media(min-width:1200px){.wrap{max-width:1240px}}
+@media(min-width:1500px){.wrap{max-width:1420px}}
+.tabs{flex-wrap:wrap;overflow:visible;gap:0 1px;padding-bottom:0}.tab{padding:10px clamp(5px,.75vw,13px);font-size:clamp(.72rem,.92vw,.85rem);margin-bottom:-2px}
+.evhead{display:none}
+@media(min-width:900px){
+.tblev .ev,#cal .ev{grid-template-columns:130px minmax(0,1fr);align-items:center;padding:9px 14px;margin-bottom:6px}
+.tblev .ev>div:nth-child(2),#cal .ev>div:nth-child(2){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) minmax(0,.8fr) minmax(0,2.9fr);gap:4px 16px;align-items:center}
+.tblev .ev .cs,#cal .ev .cs{margin-top:0}.tblev .ev .eb,#cal .ev .eb{margin-top:0;gap:5px;flex-wrap:nowrap}.tblev .ev .eb-b,#cal .ev .eb-b{padding:5px 9px;font-size:.66rem;white-space:nowrap}.tblev .ev .regs,#cal .ev .regs{grid-column:1/-1;margin-top:4px}
+.tblev .ev .d,#cal .ev .d{font-size:1.02rem}
+.evhead{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0 18px;padding:0 14px 6px 20px;font:700 .72rem var(--b);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.evhead>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) minmax(0,.8fr) minmax(0,2.9fr);gap:0 16px}
+table.ed,.tw:has(input[data-urls]):not(:has(.ect)) table.ed{min-width:0;width:100%}
+table.ed td{padding:5px 4px;vertical-align:top}table.ed input,table.ed select{padding:6px 7px;font-size:.82rem;min-width:0}table.ed select{min-width:0}table.ed td:last-child{min-width:0}
+table.ed th{padding:6px 4px;font-size:.72rem}.tw:has(input[data-urls]):not(:has(.ect)) table.ed th:nth-child(1){width:15%}.tw:has(input[data-urls]):not(:has(.ect)) table.ed th:nth-child(2){width:9%}.tw:has(input[data-urls]):not(:has(.ect)) table.ed th:nth-child(3){width:9%}.tw:has(input[data-urls]):not(:has(.ect)) table.ed th:nth-child(4){width:9%}.tw:has(input[data-urls]):not(:has(.ect)) table.ed th:nth-child(5){width:11%}.tw:has(input[data-urls]):not(:has(.ect)) table.ed th:nth-child(6){width:11%}.tw:has(input[data-urls]):not(:has(.ect)) table.ed th:nth-child(7){width:9%}.tw:has(input[data-urls]):not(:has(.ect)) table.ed th:nth-child(8){width:19%}.tw:has(input[data-urls]):not(:has(.ect)) table.ed .cb{margin:1px 8px 1px 0;font-size:.76rem}
+.tw{overflow-x:visible}
+}
+.ritext h2.ri{font-size:1.25rem;margin:28px 0 8px}.ritext h3{font-size:1.02rem;margin:18px 0 6px}.ritext p{margin:0 0 10px;line-height:1.6}.ritext ul{margin:0 0 12px 20px;line-height:1.6}.dlrow{margin:6px 0 4px}.lettre{border:1px solid var(--gr);border-radius:10px;padding:20px 24px;background:#fafafa;margin-top:14px}.lettre p{margin:0 0 12px}
+.ritext details{background:#fff;border:1px solid var(--gr);border-radius:10px;margin-bottom:10px}.ritext summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}.ritext summary::-webkit-details-marker{display:none}.ritext summary::after{content:"+";color:var(--rd);font-weight:800}.ritext details[open]>summary::after{content:"–"}.ritext details[open]>summary{border-bottom:1px solid var(--gr)}.ritext .in{padding:14px 18px}.ritext details.annexe{border-color:var(--rd)}.ritext details.sub2{margin:10px 0}.ritext .in h3{margin-top:14px}
+.ritext details:not([open])>summary::after{content:"+"}.ritext details:not([open])>summary{border-bottom:0}
+.offre{margin-top:18px}.offre .card h3{margin:0 0 6px}.offre .card p{margin:0}.esprit{align-items:center}.photo.sq img{aspect-ratio:1/1;object-fit:cover}.check{list-style:none;padding:0;margin:0 0 18px}.check li{padding:6px 0 6px 26px;position:relative;line-height:1.5}.check li::before{content:"✓";position:absolute;left:0;color:var(--rd);font-weight:800}
+.mat .card{display:flex;flex-direction:column}.mat .card h3{margin:0 0 6px}.mat .card p{margin:0 0 10px;flex:1}.tg{align-self:flex-start;font:700 .68rem var(--b);letter-spacing:.08em;text-transform:uppercase;background:#fdece4;color:var(--rd);border-radius:4px;padding:3px 8px}.muted{color:#666}
+table.cmb{font-size:.84rem;min-width:900px}table.cmb th,table.cmb td{text-align:center;vertical-align:middle;border:1px solid var(--gr);padding:9px 8px}table.cmb thead th{background:#111;color:#fff;border-color:#333}table.cmb tbody th{text-align:left;background:#faf6f3;color:#111;font-weight:800;white-space:nowrap;text-transform:none;letter-spacing:0}table.cmb small{display:block;font-weight:500;color:#666;font-size:.78rem;margin-top:2px;line-height:1.3}table.cmb td{font-weight:700}tr.eveil td{background:#faf6f3;color:#666;font-weight:600;font-style:italic}.cmbnote{font-size:.85rem;margin-top:10px}
+table.cmb td.cur{min-width:170px;text-align:left}table.cmb td.cur span{display:block;white-space:nowrap;font-weight:700;line-height:1.5}table.cmb td.chg{background:#fdece4;color:#111}table.cmb td.nil{color:#bbb;font-weight:400}table.cmb tr.all th{background:#f2ece7}table.cmb thead th small{display:block;font-weight:500;font-size:.72rem;letter-spacing:.04em;text-transform:none;opacity:.8}table.cmb{min-width:1000px}
+table.cmb tbody th.sai{background:#111;color:#fff;text-align:center;font-size:1rem;letter-spacing:.02em;border-color:#333}table.cmb tbody th.sai small{color:#ffb38f;text-transform:uppercase;letter-spacing:.06em;font-size:.68rem;margin-top:4px}table.cmb tr.first>*{border-top:3px solid #111}table.cmb td small{display:block}table.cmb{min-width:1050px}table.cmb td{font-size:.86rem}
+table.cmb{min-width:760px}.cmbtag{margin:6px 0 10px;font-size:.9rem;color:var(--mut)}.cmbtag b{background:#111;color:#fff;border-radius:6px;padding:4px 10px;margin-right:6px}
+.tlh{margin:34px 0 4px}.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative;margin-top:14px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:11px;height:4px;border-radius:2px;background:var(--grad)}
+.tl .st{position:relative;padding-top:38px}.tl .st::before{content:"";position:absolute;left:14px;top:2px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--rd);box-sizing:border-box}
+.tl .yr{position:absolute;left:46px;top:-1px;font:800 1.15rem var(--h);letter-spacing:.02em;background:#fff;padding:0 8px;line-height:28px}
+.tl .st{display:flex;flex-direction:column}.tl .cd{background:#fff;border:1px solid var(--gr);border-radius:14px;padding:6px 18px;box-shadow:0 6px 18px rgba(0,0,0,.06);flex:1}
+.tl .it{padding:12px 0;border-bottom:1px solid var(--gr)}.tl .it:last-child{border-bottom:0}
+.tl .chip{display:inline-block;border:0;font:700 .66rem var(--b);letter-spacing:.08em;text-transform:uppercase;background:#fdece4;color:var(--rd);border-radius:20px;padding:3px 10px;margin-bottom:6px}
+.tl .it b{display:block;font-size:1.02rem;line-height:1.3}.tl .it i{font-style:normal;color:#999;text-decoration:line-through;font-weight:600}.tl .it em{font-style:normal;color:var(--rd);margin:0 2px}
+.tl .it small{display:block;color:var(--mut);font-size:.82rem;margin-top:3px}
+@media(max-width:800px){.tl{grid-template-columns:1fr;gap:22px;padding-left:6px}.tl::before{left:20px;right:auto;top:6px;bottom:6px;width:4px;height:auto}.tl .st{padding:0 0 0 52px;display:block}.tl .cd{height:auto}.tl .st::before{left:10px;top:2px}.tl .yr{position:static;display:block;background:none;padding:0;margin:-2px 0 8px;line-height:1.2}}
+table.cmb td .soon{display:block;margin:6px auto 0;max-width:170px;background:#fdece4;color:var(--rd);border-radius:6px;padding:4px 8px;font-size:.76rem;font-weight:700;line-height:1.3}
+table.agetbl td.lv{font-weight:800;width:64px}table.agetbl td.cur{background:#fdece4;text-align:center;min-width:0}table.agetbl tr.first>*{border-top:2px solid #111}table.agetbl tbody th.cg{background:#f2ece7;font-size:.95rem}table.agetbl td{font-weight:600;padding:7px 8px}table.agetbl{min-width:760px}table.asl{min-width:820px}table.asl td b{display:block}table.asl tr.first>*{border-top:2px solid #111}table.asl tbody th small{font-weight:500}
+.groups .gc{background:#fff;border:1px solid var(--gr);border-left-width:8px;border-radius:12px;padding:16px 20px}.gc h3{margin:0 0 2px;font-size:1.35rem}.gc .who{margin:0 0 8px;font-weight:700}.gc p{margin:0}.gc .gch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.gc .gch span{background:rgba(0,0,0,.06);border-radius:20px;padding:2px 10px;font-size:.78rem;font-weight:700}
+.gc.k-mou{border-left-color:#D6336C;background:#FFF5F9}.gc.k-mou h3{color:#A3194E}.gc.k-deb{border-left-color:#0A7BC4;background:#F3FAFE}.gc.k-deb h3{color:#075D95}.gc.k-lor{border-left-color:#8E2DA8;background:#FBF5FD}.gc.k-lor h3{color:#6B1D80}.gc.k-cha{border-left-color:#2E8B3D;background:#F4FAF5}.gc.k-cha h3{color:#1F6B2B}.gc.k-fra{border-left-color:#E5A100;background:#FFFAEB}.gc.k-fra h3{color:#8A5F00}.gc.k-epe{border-left-color:#1F3A93;background:#F3F5FC}.gc.k-epe h3{color:#1F3A93}.gc.k-loi{border-left-color:#8A4B16;background:#FAF4EE}.gc.k-loi h3{color:#6B3A10}.gc.k-sco{border-left-color:#E0734A;background:#FEF6F2}.gc.k-sco h3{color:#A8461F}
+
+/* adhérents : lecture seule + suivi */
+.fcard .fh,.pc .fh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.fcard .fh h3,.pc .fh h3{margin:0}
+.dl{display:grid;gap:0;margin:8px 0 0}.dl>div{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--gr)}.dl dt{font:700 .78rem var(--b);color:var(--mut)}.dl dd{margin:0;font-size:.95rem;overflow-wrap:anywhere}.mutx{color:var(--mut)}
+.lock{display:inline-block;margin-left:6px;font:700 .64rem var(--b);letter-spacing:.04em;text-transform:uppercase;background:#eee;color:#555;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.stp{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 10px;padding:0}.stp li{display:grid;justify-items:center;gap:6px;text-align:center;font:700 .72rem/1.2 var(--b);color:#777;position:relative}
+.stp li i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#eee;color:#777;position:relative;z-index:1}
+.stp li:not(:last-child)::after{content:"";position:absolute;top:13px;left:calc(50% + 14px);right:calc(-50% + 14px);height:3px;background:#e3e3e3}
+.stp li.done{color:#175C25}.stp li.done i{background:#2E8B3D;color:#fff}.stp li.done:not(:last-child)::after{background:#2E8B3D}
+.stp li.cur{color:var(--rd)}.stp li.cur i{background:#fff;color:var(--rd);box-shadow:0 0 0 3px var(--or)}
+.nx{background:#faf6f3;border-left:4px solid var(--or);border-radius:0 8px 8px 0;padding:10px 14px;margin:6px 0 4px;font-size:.9rem}
+.fl input:disabled{background:#f1f1f1;color:#666;cursor:not-allowed}
+.chkl{display:grid;gap:8px}.chkl .cb small{color:var(--mut);margin-left:4px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+@media(max-width:520px){.stp li{font-size:.64rem}.dl>div{grid-template-columns:1fr;gap:2px}}
+.fy{margin:0 0 22px}.fy-cat{margin:14px 0 10px;font-size:1rem}.fy-sl{list-style:none;margin:8px 0 0;padding:0}.fy-sl li{padding:5px 0;border-top:1px solid rgba(0,0,0,.08);font-size:.92rem}.fy-sl small{color:var(--mut)}
+nav.main a[hidden]{display:none}.bsec{margin:0 0 44px}.bsec>h2{margin:0 0 14px}
+.shop[hidden]{display:none}
+.qual{background:#fdf6ec;border-left:4px solid var(--or);border-radius:0 8px 8px 0;padding:12px 14px;margin:0 0 12px}.qgrid{display:grid;gap:6px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.in .for-out{display:none!important}nav.main a[data-acc][hidden]{display:none}
+.qual .qrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-top:1px solid #0001}.qual select{font:inherit;padding:5px 8px;border-radius:8px;border:1px solid #0003}.qual select.qs-q{background:#e3f4e5;border-color:#2E8B3D}.qual select.qs-n{background:#f6e3e0;border-color:#C8240A}
+.cnav{display:flex;align-items:center;gap:10px;margin:14px 0}.cnav h2{margin:0;font-size:1.5rem;text-transform:capitalize;min-width:11ch;text-align:center}
+.cleg{margin:0 0 12px}.cleg .ce{background:#111}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.chd{font-weight:700;font-size:.8rem;text-align:center;color:var(--mut);text-transform:uppercase;padding:4px 0}
+.cday{min-height:104px;border:1px solid #0001;border-radius:8px;padding:4px;background:#fff;display:flex;flex-direction:column;gap:3px}.cday.blank{border:0;background:none}.cday.vac{background:#faf6f1}.cday.today{outline:2px solid var(--rd)}.cn{font-weight:700;font-size:.85rem}.dw{display:none}
+.ci{position:relative;font-size:.74rem;line-height:1.25;padding:3px 18px 3px 6px;border-left:4px solid var(--c,#111);background:color-mix(in srgb,var(--c,#111) 12%,#fff);border-radius:4px;overflow-wrap:anywhere}.ci b{font-weight:700}.ci small{display:block;opacity:.8}.ci.ce{--c:#111;background:#111;color:#fff;padding-right:6px}.ci.ce .st{opacity:1;color:var(--yl);font-weight:600}.ci.off{opacity:.55;text-decoration:line-through}.ci.off small{text-decoration:none;display:inline}
+.ci .x{position:absolute;right:1px;top:1px;border:0;background:none;cursor:pointer;font-size:.8rem;color:#555;padding:2px 4px;line-height:1}
+@media(max-width:760px){.cgrid{display:block}.chd,.cday.blank,.cday.empty{display:none}.cday{min-height:0;margin-bottom:6px;flex-direction:row;flex-wrap:wrap;align-items:flex-start}.cn{flex:0 0 100%;font-size:.95rem}.dw{display:inline;text-transform:capitalize}.ci{flex:1 1 100%;font-size:.85rem}}
+.cfh{margin:0 0 8px}
+.cat.stg{background:#0E7C7B;color:#fff}.ci.ce.stg{background:#0E7C7B}.cleg .stg{background:#0E7C7B}
+details.evx{background:#fff;border:1px solid #0002;border-radius:10px;margin:0 0 10px}details.evx>summary{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none}details.evx>summary::-webkit-details-marker{display:none}details.evx>summary .sd{font-weight:700;min-width:15ch}details.evx>summary .sl{color:var(--mut)}details.evx>summary::after{content:"+";margin-left:auto;color:var(--rd);font-weight:700}details.evx[open]>summary::after{content:"–"}
+.evbody{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;padding:4px 16px 16px;border-top:1px solid #0001}.evbody.one{display:block}.evf{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding-top:12px}.fl{display:flex;flex-direction:column;gap:4px;font-size:.85rem}.fl>span{font-weight:700;color:var(--mut);text-transform:uppercase;font-size:.72rem;letter-spacing:.04em}.fl.wide{grid-column:1/-1}.fl input[type=text],.fl input[type=url],.fl input[type=date],.fl input:not([type]),.fl select{width:100%}.evr{padding-top:12px}.evr ul{margin:6px 0 10px;padding-left:18px}
+@media(max-width:900px){.evbody{grid-template-columns:1fr}}
+@media(min-width:1200px){#p-admin .wrap,#p-calendrier .wrap,#p-competitions .wrap{max-width:1560px}}@media(min-width:1750px){#p-admin .wrap,#p-calendrier .wrap,#p-competitions .wrap{max-width:1800px}}
+
+.bd{white-space:nowrap}.days{flex-wrap:wrap;overflow:visible}.day{flex:1 1 calc(33% - 8px);padding:10px 8px;text-align:center}
+.btn{white-space:normal;text-align:center;line-height:1.25}
+@media(max-width:560px){.actions{flex-direction:column;align-items:stretch}.actions .btn,.actions .mini{width:100%}.actions>*{max-width:100%}}
+table.ect{width:100%;table-layout:auto}table.ect td{vertical-align:top;padding:10px 8px}table.ect input,table.ect select{width:100%;min-width:0}
+.cell2{display:flex;flex-direction:column;gap:6px}.mini2{display:flex;flex-direction:column;gap:2px;font-size:.7rem;font-weight:700;color:var(--mut);text-transform:uppercase}.mini2 input{font-weight:400;text-transform:none}
+.cats{display:flex;flex-wrap:wrap;gap:4px 10px;min-width:150px}.cats .cb{white-space:nowrap}
+.ins-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}ul.ins{margin:0 0 8px;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;font-size:.88rem}ul.ins small{color:var(--mut)}
+.qbox{background:#fdf6ec;border-left:4px solid var(--or);border-radius:0 8px 8px 0;padding:8px 10px;display:flex;flex-direction:column;gap:6px}.qbox .qrow{display:flex;justify-content:space-between;align-items:center;gap:8px}.qbox select{font:inherit;padding:4px 6px;border-radius:8px;border:1px solid #0003}.qbox select.qs-q{background:#e3f4e5;border-color:#2E8B3D}.qbox select.qs-n{background:#f6e3e0;border-color:#C8240A}
+@media(max-width:1100px){table.ect thead{display:none}table.ect,table.ect tbody{display:block}table.ect tr{display:block;border:1px solid #0002;border-radius:12px;margin:0 0 12px;padding:10px 12px;background:#fff}table.ect td{display:block;padding:6px 0;border:0}table.ect td::before{content:attr(data-l);display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--mut);margin-bottom:3px}table.ect td[data-l=""]::before{display:none}}
+.mini2.inl{flex-direction:row;align-items:center;gap:8px}.mini2.inl input{flex:1}
+table.ect th:nth-child(1){width:190px}table.ect th:nth-child(2){width:230px}table.ect th:nth-child(3){width:160px}table.ect th:nth-child(4){width:270px}table.ect th:nth-child(5){width:150px}
+.cats{min-width:0;gap:3px 10px}details.lk summary{cursor:pointer;color:var(--rd);font-weight:600;font-size:.85rem;white-space:nowrap}details.lk[open]{min-width:230px}
+@media(min-width:1101px){table.ect td{padding:8px 8px;border-bottom:1px solid #0001}}
+details.lk{border:0!important;background:none!important;padding:0!important;margin:0!important;box-shadow:none!important}details.lk>summary{padding:6px 0!important;list-style:none;display:block}details.lk>summary::after{content:"✎";margin-left:6px;color:var(--mut)}details.lk[open]>summary::after{content:""}
+.cats{display:grid!important;grid-template-columns:repeat(4,max-content);gap:4px 12px!important}.cats .cb{padding:0!important;margin:0!important;font-size:.85rem}
+@media(min-width:1101px){table.ect{table-layout:fixed}table.ect th:nth-child(1){width:175px}table.ect th:nth-child(2){width:270px}table.ect th:nth-child(3){width:160px}table.ect th:nth-child(4){width:280px}table.ect th:nth-child(5){width:105px}table.ect th:nth-child(7){width:110px}}
+@media(min-width:1101px){table.ect th:nth-child(1){width:170px}table.ect th:nth-child(2){width:230px}table.ect th:nth-child(3){width:165px}table.ect th:nth-child(4){width:265px}table.ect th:nth-child(5){width:95px}table.ect th:nth-child(7){width:0}}
+table.ect *{box-sizing:border-box;max-width:100%}.cell2 .mini{align-self:flex-start;margin-top:2px}
+details.evx>summary{position:relative;padding-right:40px}details.evx>summary::after{position:absolute;right:16px;top:14px;margin:0}
+.tw:has(.ect){overflow:visible;border:0}table.ed.ect,.tw:has(input[data-urls]) table.ed.ect{min-width:0!important;width:100%}table.ed.ect td:last-child{min-width:0}table.ed.ect select{min-width:0}
+@media(min-width:1101px){.tw:has(.ect){border:1px solid var(--gr)}.cats{gap:4px 8px!important}}
+@media(max-width:700px){table.cmb,table.cmb.agetbl{min-width:0!important;width:100%;table-layout:fixed;font-size:.7rem}table.cmb th,table.cmb td{padding:6px 3px;overflow-wrap:anywhere;word-break:normal}table.cmb td.cur{min-width:0!important}table.cmb td.cur span{white-space:normal}table.agetbl td.lv{width:34px}table.agetbl tbody th.cg{font-size:.78rem;width:20%}table.cmb thead th{font-size:.64rem;letter-spacing:0}table.cmb td .soon{max-width:none}.tw:has(table.cmb){overflow-x:visible}}
+@media(max-width:700px){table.cmb th,table.cmb td{overflow-wrap:break-word;word-break:normal;hyphens:manual}table.cmb thead th{font-size:.58rem;letter-spacing:0;padding:6px 2px;line-height:1.2}table.cmb thead th small{font-size:.55rem;letter-spacing:0;text-transform:none}table.agetbl{font-size:.68rem}table.agetbl thead tr:first-child th:nth-child(1){width:17%}table.agetbl thead tr:first-child th:nth-child(2){width:9%}table.agetbl td.lv{width:auto}table.agetbl td.cur{padding:6px 2px}table.cmb.asl{font-size:.7rem}table.cmb.asl td small{font-size:.62rem}table.cmb tbody th{font-size:.7rem;padding:6px 3px}}
+@media(max-width:700px){table.agetbl thead tr:first-child th:nth-child(1){width:16%}table.agetbl thead tr:first-child th:nth-child(2){width:8%}table.agetbl thead tr:nth-child(2) th:nth-child(4){width:15%}table.agetbl thead tr:nth-child(2) th:nth-child(5){width:15%}table.agetbl thead tr:nth-child(2) th:nth-child(1),table.agetbl thead tr:nth-child(2) th:nth-child(2),table.agetbl thead tr:nth-child(2) th:nth-child(3){width:15.3%}table.agetbl td{font-size:.64rem}
+table.cmb.asl thead th:nth-child(1){width:21%}table.cmb.asl thead th:nth-child(2){width:15%}table.cmb.asl thead th:nth-child(3){width:25%}table.cmb.asl thead th:nth-child(4){width:27%}table.cmb.asl thead th:nth-child(5){width:12%}table.cmb.asl td b{font-size:.68rem}}
+@media(max-width:700px){table.cmb.mat{font-size:.66rem}table.cmb.mat thead th{font-size:.52rem;padding:6px 1px;overflow-wrap:normal;word-break:normal}table.cmb.mat thead th:nth-child(1){width:17%}table.cmb.mat thead th:nth-child(4){width:19%}table.cmb.mat td,table.cmb.mat th{padding:6px 2px}table.cmb.mat td small,table.cmb.mat td .soon{font-size:.58rem;max-width:none;padding:3px 2px}table.cmb.mat td b{font-size:.66rem}}
+@media(max-width:700px){table.cmb.mat tbody th{white-space:normal;overflow-wrap:break-word;width:22%}table.cmb.mat thead th:nth-child(1){width:22%}table.cmb.mat td .soon{display:block;margin:4px 0 0;line-height:1.2;position:static;overflow-wrap:break-word}table.cmb.mat td b{display:block}}
+.buy{grid-template-columns:minmax(0,1fr) 70px auto}.buy>*{min-width:0}.buy .btn{white-space:nowrap}.buy input:only-of-type{grid-column:auto}
+.buy:not(:has(select)){grid-template-columns:90px auto;justify-content:start}
+table.ect tbody tr:nth-child(odd){background:#fff}table.ect tbody tr:nth-child(even){background:#f1f1f1}table.ect tbody td{border-bottom:1px solid #e2e2e2}table.ect input,table.ect select{background:#fff}
+table.ect .dts{gap:8px}table.ect .dts .mini2{display:flex;flex-direction:column;gap:3px;font-size:.72rem;font-weight:700;color:var(--mut)}
+table.ect details.lk summary{display:flex;flex-wrap:wrap;gap:4px;list-style:none;cursor:pointer}table.ect details.lk summary::-webkit-details-marker{display:none}
+.lkc{display:inline-block;background:#fff;border:1px solid #d6d6d6;border-radius:6px;padding:2px 7px;font-size:.74rem;font-weight:700;color:var(--rd);white-space:nowrap}.lkc.none{color:#888;font-weight:600}
+table.ect .ins-h{flex-wrap:wrap;gap:6px}table.ect .ins-h .cat{white-space:nowrap}table.ect td{overflow:hidden}
+.qh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}.qcnt{display:flex;gap:6px;flex-wrap:wrap}.qcnt .cat,.qsum .cat{white-space:nowrap}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 18px}.qcard .qrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #eee}.qcard .qrow select{width:auto;min-width:150px}
+.qsum{margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.82rem}
+.qcard .qgrid .qrow{width:100%;box-sizing:border-box;display:flex!important}.qcard .qrow>span{min-width:0}.qcard .qrow select{flex:0 0 auto;padding:7px 10px;border:1px solid #cfcfcf;border-radius:8px;background:#fff;font:inherit}
+@media(max-width:700px){.tw:has(.stk){overflow:visible}table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%;min-width:0!important;box-sizing:border-box}table.stk{border:0}table.stk thead{display:none}table.stk tr{border:1px solid #e2e2e2;border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fff}table.stk td{border:0!important;padding:5px 0!important}table.stk td[data-l]::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:700;color:var(--mut);margin-bottom:3px}}
+.ued{margin-top:14px;display:grid;gap:8px}.urow{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;align-items:center}.urow input{width:100%;min-width:0;border:1px solid #cfcfcf;border-radius:8px;padding:9px 10px;background:#fff}
+ul.ul{margin:0;padding-left:18px}#cfm .pn{max-height:none}#sheet .dl{margin-bottom:6px}#sheet .sec{font-weight:800;margin:14px 0 6px}
+@media(max-width:640px){.urow{grid-template-columns:1fr}.urow .mini{justify-self:start}}
+.card.news .nph{margin:-4px -4px 12px;background:#f6f1ec;border-radius:10px;overflow:hidden;display:flex;justify-content:center}.card.news .nph img{width:100%;height:240px;object-fit:contain;display:block}.card.news h3{margin:2px 0 8px}
+.nphc{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.nphc img{width:90px;height:auto;max-height:120px;object-fit:contain;border:1px solid #e2e2e2;border-radius:6px;background:#fff}table.ed textarea{width:100%;border:1px solid #cfcfcf;border-radius:8px;padding:9px 10px;background:#fff;font:inherit;min-width:220px}
+#cal .ev,.tblev .ev{background:#fff4ea;border-color:#f1dccb;border-left-color:var(--rd)}#cal .ev.past,.tblev .ev.past{background:#f4f4f4;border-color:#e2e2e2;border-left-color:#bbb}
+#cal .ev .regs,.tblev .ev .regs{background:#fff;border:1px solid #ecd9c8;border-radius:8px;padding:2px 12px;gap:0}#cal .ev .reg,.tblev .ev .reg{border-top:0;padding:8px 0}#cal .ev .reg+.reg,.tblev .ev .reg+.reg{border-top:1px solid #f0e4d8}
+.mcomp .fl textarea,.mcomp .fl select,.mcomp .fl input{width:100%;border:1px solid #cfcfcf;border-radius:8px;padding:9px 10px;background:#fff;font:inherit;box-sizing:border-box}.mcomp .fl{display:block;margin-top:10px;font-weight:700;font-size:.85rem}.mcomp .fl>*{margin-top:4px;font-weight:400}.mcomp{max-width:900px}.mcomp .fl input,.mcomp .fl textarea,.mcomp .fl select{font-weight:400!important;font-size:.95rem}details.rcp summary{cursor:pointer;color:var(--rd);font-size:1rem}details.rcp ul{font-size:.9rem}
+table.ect .ouv{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:2px}table.ect .ouv .cat{white-space:nowrap}table.ect .ouv.on .cat{background:#1f7a3a;color:#fff}table.ect .ouv.off .cat{background:#8a8a8a;color:#fff}
+.oday{margin-top:18px}.oday h4{margin:0 0 8px;text-transform:none}.gnt{overflow-x:auto;border:1px solid #e6dfd8;border-radius:10px;background:#fff}.gin{min-width:640px;padding:6px 10px 6px}
+.gax{display:grid;grid-template-columns:150px 1fr;align-items:end;height:22px}.gtk{position:relative;height:22px;border-bottom:1px solid #d8d0c8}.gtk span{position:absolute;bottom:2px;transform:translateX(-50%);font-size:.7rem;color:#777;font-weight:700}
+.grow{display:grid;grid-template-columns:150px 1fr;align-items:stretch;border-bottom:1px solid #f0e8e0}.grow:last-child{border-bottom:0}.gl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.84rem;padding:4px 8px 4px 0;line-height:1.2}.gl b,.pn2 b,.pr>b{width:12px;height:12px;border-radius:3px;flex:0 0 12px;display:inline-block}
+.gb{position:relative;background:#fcfaf8}.gbar{position:absolute;height:26px;border-radius:6px;color:#fff;font-size:.74rem;font-weight:700;display:flex;align-items:center;padding:0 7px;overflow:hidden;white-space:nowrap;box-sizing:border-box;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.peds{display:grid;gap:6px;margin-top:6px}.ped{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;padding:6px 10px;background:#faf6f2;border-radius:8px}.pn2{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.88rem}.pcr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cr{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #e6dfd8;border-radius:8px;padding:4px 8px}.cr select.tsel{width:auto;min-width:78px;border:1px solid #cfcfcf;border-radius:6px;padding:5px 6px;background:#fff;font:inherit;font-size:.86rem}.cr input[type=time]{width:92px;border:1px solid #cfcfcf;border-radius:6px;padding:5px 6px;background:#fff;font:inherit;font-size:.86rem}.cr .np{display:flex;align-items:center;gap:4px;font-size:.8rem;white-space:nowrap}.cr .np input{width:52px;border:1px solid #cfcfcf;border-radius:6px;padding:5px 6px;font:inherit;font-size:.86rem}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:8px 16px}.pr{display:flex;align-items:center;gap:8px}.pr input{flex:1;min-width:0;border:1px solid #cfcfcf;border-radius:8px;padding:8px 10px;background:#fff;font:inherit}
+@media(max-width:700px){.gax,.grow{grid-template-columns:110px 1fr}.gin{min-width:0;padding:6px}.gnt{overflow-x:hidden}.gtk span{font-size:.62rem}.gbar{font-size:.66rem;padding:0 4px}.gl{font-size:.74rem}.ped{grid-template-columns:1fr}.gbar .gp{display:none}}
+.regs .rgt{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.npl{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.npl label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700}.npl input,.npl select{border:1px solid #cfcfcf;border-radius:8px;padding:8px 10px;background:#fff;font:inherit;font-weight:400}.npl #npn{min-width:240px}
+.plh{display:flex;flex-direction:column;gap:2px}.plh .pnm{font-family:inherit;font-size:1.3rem;font-weight:800;border:1px solid transparent;border-radius:8px;padding:2px 6px;margin-left:-6px;background:transparent;min-width:260px}.plh .pnm:hover,.plh .pnm:focus{border-color:#cfcfcf;background:#fff}
+.pdays{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px;font-size:.85rem;font-weight:700}.pd{display:inline-flex;gap:4px;align-items:center}.pd input{border:1px solid #cfcfcf;border-radius:8px;padding:5px 8px;background:#fff;font:inherit;font-size:.86rem}
+.gnt{user-select:none;-webkit-user-select:none}.gb{touch-action:pan-y;cursor:copy}.gb.drop{background:#fff1e0!important}
+.gbar{cursor:grab;touch-action:none;justify-content:space-between;gap:4px;padding:0 10px}.gbar .gt{overflow:hidden;text-overflow:ellipsis;pointer-events:none}.gbar.drag{cursor:grabbing;z-index:5;opacity:.9;box-shadow:0 6px 14px rgba(0,0,0,.3)}.gbar.sel{outline:3px solid #111;outline-offset:1px;z-index:3}
+.gbar.inc{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.0) 0,rgba(255,255,255,.0) 8px,rgba(255,255,255,.14) 8px,rgba(255,255,255,.14) 16px)}.gbar.ghost{background:rgba(0,0,0,.25);border:2px dashed #111;pointer-events:none;top:3px}
+.gh{position:absolute;top:0;bottom:0;width:9px;cursor:ew-resize}.gh.l{left:0}.gh.r{right:0}.gh::after{content:"";position:absolute;top:7px;bottom:7px;width:2px;background:rgba(255,255,255,.65);border-radius:2px}.gh.l::after{left:3px}.gh.r::after{right:3px}
+.spn{margin:0 0 12px;padding:10px 12px;background:#fff;border:1px solid #e6dfd8;border-left:6px solid #E07B00;border-radius:10px}.sph{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.sph>b{font-size:.95rem}.sph select.tsel{border:1px solid #cfcfcf;border-radius:6px;padding:5px 6px;background:#fff;font:inherit;font-size:.86rem}.stp{display:inline-flex;gap:8px;align-items:center;font-size:.86rem}.stp b{min-width:1.2em;text-align:center;font-size:1rem}
+.spp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.pch{display:inline-flex;gap:6px;align-items:center;background:#f4efe9;border-radius:999px;padding:4px 6px 4px 12px;font-size:.84rem;font-weight:700}.pch button{border:0;background:#e2d9cf;border-radius:50%;width:20px;height:20px;line-height:1;cursor:pointer;font-size:.7rem}.pad{display:inline-flex;gap:6px;align-items:center}.pad input{border:1px solid #cfcfcf;border-radius:8px;padding:7px 10px;background:#fff;font:inherit;font-size:.86rem;min-width:190px}.spd{margin-top:10px}
+.mlist{display:grid;gap:8px}.mrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 12px;background:#faf6f2;border-radius:8px}.mrow small{color:#666}.mrow .actions{margin-left:auto!important}.orgc.mdl{border-top:4px solid #7A4EAB}.mref{display:inline-flex;gap:6px;align-items:center;font-weight:700}.mref select,#apm,#mdln{border:1px solid #cfcfcf;border-radius:8px;padding:7px 9px;background:#fff;font:inherit;font-size:.86rem}.actions #apm{max-width:260px}
+.gb.em{background:#fcfaf8}@media(max-width:700px){.gh{width:12px}.pad input{min-width:140px}.mrow .actions{margin-left:0!important}}
+.shn{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.shn.sub{margin:-4px 0 16px;padding-left:2px}.shn.sub .chip{font-size:.85rem;padding:7px 14px}
+.shh{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.shc h3{margin:0 0 14px}.shk{display:flex;gap:10px;margin:0 0 16px}.shk>div{flex:1;background:#faf6f2;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column}.shk b{font-family:var(--h,inherit);font-size:2rem;line-height:1}.shk span{font-size:.8rem;color:#6e6259;margin-top:4px}.shk .hot{background:#fff1e0}.shk .hot b{color:#c92f12}
+.shl{display:grid;gap:8px}.shr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #e6dfd8;border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}.shr:hover{border-color:#d84315;box-shadow:0 2px 8px rgba(0,0,0,.08)}.shr b{flex:1;min-width:0}.shr small{color:#6e6259}.shr .num{font-weight:700;white-space:nowrap}.shd{color:#6e6259;font-size:.85rem;min-width:72px}
+.cgr .cgi{width:48px;height:48px;border-radius:8px;background:#f4efe9;overflow:hidden;flex:0 0 48px;display:block}.cgr .cgi img{width:100%;height:100%;object-fit:contain}.cgr .cgn{flex:1;min-width:0;display:flex;flex-direction:column}.cgr .cgn b{flex:0 1 auto;white-space:normal}.cgt{display:flex;gap:10px;margin:0 0 12px;flex-wrap:wrap}.cgt input{flex:1;min-width:200px;border:1px solid #cfcfcf;border-radius:10px;padding:10px 12px;font:inherit;background:#fff}
+.pcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.pcd{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:1px solid #e6dfd8;border-radius:14px;padding:12px;cursor:pointer;font:inherit;color:inherit}.pcd:hover{border-color:#d84315;box-shadow:0 2px 10px rgba(0,0,0,.08)}.pcd.off{opacity:.6}.pph{height:110px;border-radius:10px;background:#f4efe9;display:flex;align-items:center;justify-content:center;overflow:hidden}.pph img{width:100%;height:100%;object-fit:cover}.pph i{font-style:normal;font-size:2.4rem;font-weight:800;color:#d84315}.pcd .pp{font-size:.85rem;color:#6e6259}.pcd .pb{display:flex;gap:6px;flex-wrap:wrap}
+.bd.warn{background:#FFF0C7;color:#7A5200}
+.shm{align-items:center!important}.mdp{max-width:640px!important;border-radius:16px!important;padding:0!important}.mh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:18px 20px 12px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:2;border-radius:16px 16px 0 0}.mh h3{margin:0}.mh small{color:#6e6259}.mbody{padding:16px 20px 22px;display:flex;flex-direction:column;gap:14px}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:.8rem;font-weight:700}.fl input,.fl select,.fl textarea{border:1px solid #cfcfcf;border-radius:8px;padding:9px 10px;background:#fff;font:inherit;font-weight:400;font-size:.92rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mfoot{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:6px}
+.mpho{display:flex;gap:14px;align-items:center}.mpho>span,.mpho>img{width:110px;height:110px;border-radius:12px;background:#f4efe9;object-fit:cover;display:flex;align-items:center;justify-content:center;color:#888;font-size:.8rem}.mpho>div{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.up{cursor:pointer}
+.stbox{background:#faf6f2;border-radius:12px;padding:12px 14px}.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:10px 0}.stc{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700}.stc input{border:1px solid #cfcfcf;border-radius:8px;padding:8px;font:inherit;background:#fff}.stt{align-self:end;font-size:.9rem}
+.mgal{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mimg{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;background:#f4efe9}.mimg img{width:100%;height:100%;object-fit:contain}.mimg button{position:absolute;top:3px;right:3px;border:0;background:rgba(0,0,0,.65);color:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:.7rem}.dims{display:flex;gap:6px;align-items:center}.dims input{width:100%;min-width:0}
+.ol>div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid #eee}.ol>div>span:first-child{flex:1}.otot{text-align:right;margin:0}.ocon{display:flex;gap:16px;flex-wrap:wrap;color:#6e6259;font-size:.9rem}
+.volc{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff3d6;border:1px solid #f0d58a;border-left:6px solid #f6a21b;border-radius:12px;padding:14px 16px;margin:0 0 14px}.volc small{display:block;color:#6e6259;margin-top:2px}
+.vd{margin:6px 0 0;text-transform:none}.vsl{display:grid;gap:8px}.vs{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid #e6dfd8;border-left:6px solid #E07B00;border-radius:10px;padding:10px 12px;background:#fff}.vs.me{background:#ecf8ee}.vi{display:flex;flex-direction:column;gap:2px}.vi small{color:#6e6259}
+.socg{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}.socc{display:flex;flex-direction:column;gap:12px;align-items:flex-start;max-width:100%}.socc iframe{border-radius:12px;background:#fff}.socb{display:flex;flex-direction:column;gap:12px;align-items:flex-start}.socf iframe{width:100%;border-radius:12px;background:#fff}.socb .btn{min-width:160px;text-align:center}.prod .ph.hasimg{padding:0}.prod .ph img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:700px){.two{grid-template-columns:1fr}.shm{align-items:flex-end!important}.mdp{border-radius:16px 16px 0 0!important;max-height:92vh!important}.shk b{font-size:1.6rem}.shr{flex-wrap:wrap}.mfoot{flex-wrap:wrap}.shd{min-width:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="demo" id="demo" hidden></div>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="#accueil" aria-label="Société d'Escrime de Thionville — accueil"><img src="img/logo-noir.png" alt="SET — Société Escrime Thionville"></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu">Menu</button>
+  <nav class="main" id="nav" aria-label="Navigation principale">
+   <a href="#accueil">Accueil</a>
+   <a href="#club">Le club</a>
+   <a href="#horaires">Horaires</a>
+   <a href="#competitions">Compétitions</a>
+   <a href="#calendrier">Calendrier</a>
+   <a href="#escrime">L'escrime</a>
+   <a href="#contact">Contact</a>
+   <a href="#boutique" id="nav-shop" hidden>Boutique</a>
+   <a href="#espace-membre" data-acc="1">Espace membre</a>
+   <a class="cta" id="nav-cta" href="#espace-membre">S'inscrire / Se connecter</a>
+  </nav>
+ </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ACCUEIL -->
+<div class="page" id="p-accueil" data-title="Accueil">
+ <div class="hero">
+  <div class="wrap">
+   <div>
+    <span class="tag">Sabre &amp; épée · Thionville</span>
+    <h1>L'escrime à Thionville, <span class="g">depuis 1955</span></h1>
+    <p class="lead">Des cours pour enfants et adultes, du débutant au compétiteur, à la salle d'armes de La Milliaire.</p>
+    <div class="actions"><a class="btn for-out" href="#inscription">S'inscrire 2026-2027</a><a class="btn alt" href="#horaires">Voir les horaires</a></div>
+    <div class="chipline"><span>3 essais gratuits</span><span>Sabre &amp; épée</span><span>8 pistes métalliques</span></div>
+   </div>
+   <div class="hero-logo"><img src="img/phenix.jpg" alt="Le phénix et le logo de la Société d'Escrime de Thionville" width="1000" height="700"></div>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="quick">
+   <a href="#horaires"><b>Horaires</b><span>Planning de la saison 2026-2027</span></a>
+   <a href="#inscription"><b>Inscription</b><span>Tarifs, formulaire en ligne, dossier</span></a>
+   <a href="#competitions"><b>Compétitions</b><span>Calendrier 2026-2027 par catégorie</span></a>
+  </div>
+ </div>
+ <section class="blk">
+  <div class="wrap grid g2" style="align-items:center">
+   <div>
+    <div class="kick">Le club</div>
+    <h2>Une salle d'armes dédiée</h2>
+    <p>La salle d'armes est située dans le Centre multisports de La Milliaire, à Thionville. Elle compte 8 pistes métalliques équipées de boîtiers muraux.</p>
+    <p>L'enseignement est assuré par Maître Mathieu Drobisz, maître d'armes du club.</p>
+    <div class="actions"><a class="btn dk" href="#club">Découvrir le club</a></div>
+   </div>
+   <figure class="photo"><img src="img/salle.jpg" alt="La salle d'armes du Centre multisports de La Milliaire" width="720" height="465" loading="lazy"></figure>
+  </div>
+ </section>
+ <div id="home-news"></div>
+ <section class="blk alt">
+  <div class="wrap">
+   <div class="kick">Prochaines échéances</div>
+   <h2>Compétitions à venir</h2>
+   <div id="home-next"></div>
+   <div class="actions"><a class="btn dk" href="#competitions">Tout le calendrier</a></div>
+  </div>
+ </section>
+ 
+</div>
+
+<!-- CLUB -->
+<div class="page" id="p-club" data-title="Le club">
+ <div class="pagehead"><div class="wrap"><h1>Le club</h1><p>Présentation, bureau, encadrement et accès à la salle. Fondée en 1955.</p></div></div>
+ <section class="blk">
+  <div class="wrap grid g2" style="align-items:center">
+   <div>
+    <div class="kick">Depuis 1955</div>
+    <h2>Une salle d'armes ouverte à tous</h2>
+    <p>La Société d'Escrime de Thionville (SET) enseigne le <b>sabre</b> et l'<b>épée</b> depuis 1955. Association (loi 1901) affiliée à la Fédération Française d'Escrime, elle accueille les pratiquants <b>de 5 à 77 ans</b>, aussi bien en loisir qu'en compétition, dans une ambiance bienveillante et familiale.</p>
+    <p>Au fil des saisons, le club accompagne les enfants qui découvrent l'escrime, les jeunes tireurs qui se lancent dans les circuits régionaux et nationaux, et les adultes qui y trouvent un sport complet, exigeant et convivial.</p>
+    <p>Le maître d'armes est <b>Maître Mathieu Drobisz</b>.</p>
+   </div>
+   <figure class="photo"><img src="img/club-fente.jpg" alt="Deux tireurs du club en pleine fente à la salle d'armes" width="1600" height="988" loading="lazy"></figure>
+  </div>
+ </section>
+ <section class="blk alt">
+  <div class="wrap">
+   <div class="kick">Ce que nous proposons</div><h2>Le sabre et l'épée, à votre rythme</h2>
+   <div class="grid g2 offre">
+    <div class="card"><h3>Initiation et loisir</h3><p>Découvrir les gestes, le jeu de jambes et la distance, s'amuser et progresser sans pression, à tout âge. Trois séances d'essai gratuites permettent de se faire une idée avant de s'inscrire.</p></div>
+    <div class="card"><h3>Compétition</h3><p>Pour celles et ceux qui le souhaitent, un entraînement régulier et un accompagnement vers les compétitions : épreuves régionales du Grand Est et circuits nationaux, de la catégorie M9 aux seniors.</p></div>
+    <div class="card"><h3>Initiations et démonstrations</h3><p>Le club participe à de nombreuses initiations et démonstrations, dans les écoles ou à la demande d'associations, pour faire connaître l'escrime au plus grand nombre.</p></div>
+    <div class="card"><h3>Formation</h3><p>Le club forme des éducateurs et des arbitres : une autre façon de vivre l'escrime, au bord de la piste, et de faire vivre les compétitions.</p></div>
+   </div>
+  </div>
+ </section>
+ <section class="blk">
+  <div class="wrap">
+   <div class="kick">Notre esprit</div><h2>Respect, plaisir et progression</h2>
+   <div class="grid g3 esprit">
+    <figure class="photo sq"><img src="img/club-saut-nb.jpg" alt="Un tireur du club en pleine attaque" width="447" height="447" loading="lazy"></figure>
+    <figure class="photo sq"><img src="img/club-coach.jpg" alt="Le maître d'armes donne ses consignes pendant un cours" width="1100" height="1467" loading="lazy" style="object-position:50% 25%"></figure>
+    <div>
+     <p>À l'escrime, on se salue avant et après chaque assaut : le <b>respect de l'adversaire et de l'arbitre</b> fait partie du sport autant que la technique.</p>
+     <p>Au club, chacun avance à son rythme. Les plus jeunes apprennent par le jeu, les compétiteurs travaillent la précision et la vitesse, et les adultes retrouvent un sport où l'on se dépense et où l'on réfléchit. Les familles sont les bienvenues, et l'entraide entre tireurs de tous niveaux fait partie de l'ambiance.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="blk alt">
+  <div class="wrap grid g2" style="align-items:center">
+   <div>
+    <div class="kick">Pour commencer</div><h2>Venir essayer</h2>
+    <ul class="check">
+     <li><b>3 séances d'essai gratuites</b> avant l'inscription définitive.</li>
+     <li><b>Matériel prêté ou loué</b> aux débutants (contre un chèque de caution) : vous n'avez rien à acheter pour débuter.</li>
+     <li><b>Licence FFE et assurance</b> comprises dans la cotisation.</li>
+     <li>Un <b>certificat médical</b> de non contre-indication à la pratique de l'escrime est demandé, à partir de 5 ans.</li>
+    </ul>
+    <div class="actions"><a class="btn" href="#inscription">Inscription &amp; tarifs</a><a class="btn alt" href="#horaires">Voir les horaires</a></div>
+   </div>
+   <figure class="photo"><img src="img/club-salle-cours.jpg" alt="Un cours à la salle d'armes de La Milliaire" width="1208" height="567" loading="lazy"></figure>
+  </div>
+   </section>
+ <section class="blk alt" id="bureau">
+  <div class="wrap">
+   <div class="kick">Le comité</div><h2>Le bureau</h2>
+   <div class="staff" id="bureau-grid"></div>
+      <h2 style="margin-top:36px">L'encadrement sportif</h2>
+   <div class="staff" id="staff-grid"></div>
+  </div>
+ </section>
+ <section class="blk" id="acces">
+  <div class="wrap grid g2" style="align-items:center">
+   <figure class="photo"><img src="img/salle.jpg" alt="La salle d'armes" width="720" height="465" loading="lazy"></figure>
+   <div>
+    <div class="kick">Où nous trouver</div>
+    <h2>La salle d'armes</h2>
+    <p>Centre multisports de La Milliaire<br><b>71 rue Paul Albert, 57100 Thionville</b></p>
+    <p>Une salle d'armes avec 8 pistes métalliques et boîtiers muraux.</p>
+    <div class="actions"><a class="btn dk" href="https://www.google.com/maps/search/?api=1&query=71+rue+Paul+Albert+57100+Thionville" rel="noopener">Ouvrir le plan</a></div>
+   </div>
+  </div>
+ </section>
+</div>
+
+<!-- HORAIRES -->
+<div class="page" id="p-horaires" data-title="Horaires">
+ <div class="pagehead"><div class="wrap"><h1>Horaires des cours</h1><p>Saison 2026-2027. Un code couleur par groupe.</p></div></div>
+ <section class="blk">
+  <div class="wrap">
+   <div class="sub" role="navigation" aria-label="Rubriques"><a href="#horaires" aria-current="true">Horaires</a><a href="#groupes">Groupes</a><a href="#entrainements">Mes entraînements</a></div>
+<div class="legend" aria-label="Légende des couleurs"><span class="k-mou"><i></i>Moustique</span><span class="k-deb"><i></i>Débutants</span><span class="k-lor"><i></i>Objectif Lorraine</span><span class="k-cha"><i></i>Objectif Challenge</span><span class="k-fra"><i></i>Objectif France</span><span class="k-epe"><i></i>Épée</span><span class="k-loi"><i></i>Adultes loisirs</span><span class="k-sco"><i></i>Scolaire</span></div>
+   <div class="days" id="days" role="group" aria-label="Choisir un jour"></div>
+   <div class="planall" id="plan"></div>
+   <p style="margin-top:18px;font-size:.9rem;color:var(--mut)">Pas de cours le jeudi. <a href="#groupes">Voir les groupes</a>.</p>
+   <figure id="plan-img" hidden><img src="img/planning.png" alt="Planning des cours 2026-2027 (image d'origine)" width="920" height="711" loading="lazy"></figure>
+  </div>
+ </section>
+</div>
+
+<!-- GROUPES -->
+<div class="page" id="p-groupes" data-title="Groupes">
+ <div class="pagehead"><div class="wrap"><h1>Les groupes</h1><p>Les groupes de cours du club, par âge et par niveau.</p></div></div>
+  <section class="blk">
+  <div class="wrap">
+   <div class="sub" role="navigation" aria-label="Rubriques"><a href="#horaires">Horaires</a><a href="#groupes" aria-current="true">Groupes</a><a href="#entrainements">Mes entraînements</a></div>
+   <h2>Quel groupe pour quel tireur ?</h2>
+   <p>Chaque couleur du planning correspond à un groupe. Les années de naissance de chaque catégorie, saison par saison, figurent dans le tableau des <a href="#reglementation">catégories d'âge</a>. Le maître d'armes peut proposer un surclassement selon le niveau.</p>
+   <div class="grid g2 groups">
+    <article class="gc k-mou"><h3>Moustique</h3><p class="who">Moins de 7 ans.</p><div class="gch"><span>Moins de 7 ans</span><span>Mercredi matin</span></div><p>L'éveil à l'escrime pour les plus jeunes : jeux, motricité, découverte du sabre en douceur et du matériel adapté.</p></article>
+    <article class="gc k-deb"><h3>Débutants</h3><p class="who">Premiers pas au sabre, à partir de 7 ans.</p><div class="gch"><span>Sabre</span><span>Mardi et mercredi</span></div><p>Découverte des gestes, du jeu de jambes et de la distance, avec le matériel prêté par le club.</p></article>
+    <article class="gc k-lor"><h3>Objectif Lorraine</h3><p class="who">À partir de M9.</p><div class="gch"><span>M9 et plus</span></div><p>Premières compétitions : les épreuves régionales de Lorraine. C'est le groupe d'entrée pour les jeunes qui commencent à tirer en compétition.</p></article>
+    <article class="gc k-cha"><h3>Objectif Challenge</h3><p class="who">Catégorie M13.</p><div class="gch"><span>M13</span><span>Surclassement dès M11, 2e année</span></div><p>Préparation au Challenge de France M13. Les M11 de 2e année peuvent être surclassés dans ce groupe.</p></article>
+    <article class="gc k-fra"><h3>Objectif France</h3><p class="who">À partir de M15.</p><div class="gch"><span>M15 et plus</span><span>Surclassement dès M13, 1re année</span></div><p>Circuit national : épreuves nationales M15, M17, M20 et seniors. Les M13 de 1re année peuvent être surclassés dans ce groupe.</p></article>
+    <article class="gc k-epe"><h3>Épée</h3><p class="who">Toutes catégories.</p><div class="gch"><span>Épée</span><span>Mardi soir</span></div><p>Cours d'épée du débutant au compétiteur. Débutants bienvenus.</p></article>
+    <article class="gc k-loi"><h3>Adultes loisirs</h3><p class="who">Sabre, pour le plaisir de pratiquer.</p><div class="gch"><span>Adultes</span><span>Sabre</span><span>Mercredi soir</span></div><p>Un sport complet dans une ambiance conviviale, sans pression de résultat. Débutants bienvenus.</p></article>
+    <article class="gc k-sco"><h3>Scolaire</h3><p class="who">Escrime à l'école.</p><div class="gch"><span>Notre-Dame de la Providence</span><span>Lundi et mardi</span></div><p>Séances d'initiation données à Notre-Dame de la Providence, hors de la salle d'armes.</p></article>
+   </div>
+     </div>
+ </section>
+</div>
+
+<!-- MES ENTRAINEMENTS -->
+<div class="page" id="p-entrainements" data-title="Mes entraînements">
+ <div class="pagehead"><div class="wrap"><h1>Mes entraînements</h1><p>Trouvez les séances qui vous correspondent.</p></div></div>
+ <section class="blk">
+  <div class="wrap">
+   <div class="sub" role="navigation" aria-label="Rubriques"><a href="#horaires">Horaires</a><a href="#groupes">Groupes</a><a href="#entrainements" aria-current="true">Mes entraînements</a></div>
+   <div class="card fy"><h3>Quelles séances pour moi ?</h3>
+    <div class="form" style="max-width:760px"><label class="fl">Année de naissance<select id="fy"></select></label><label class="fl">Arme<select id="fa"><option value="">Sabre ou épée</option><option value="sabre">Sabre</option><option value="epee">Épée</option></select></label><label class="fl">Expérience<select id="fe"><option value="">Choisir…</option><option value="deb">Débutant (1re année)</option><option value="conf">Confirmé</option></select></label></div>
+    <div class="actions" style="margin-top:6px"><button type="button" class="btn alt" id="fclear">Effacer les réponses</button></div>
+    <div id="fy-res"></div></div>
+  </div>
+ </section>
+</div>
+
+<!-- INSCRIPTION -->
+<div class="page" id="p-inscription" data-title="Inscription et tarifs">
+ <div class="pagehead"><div class="wrap"><h1>Inscription &amp; tarifs</h1><p>Saison 2026-2027. Trois séances d'essai gratuites.</p></div></div>
+ <section class="blk">
+  <div class="wrap">
+   <div class="grid g3">
+    <div class="card or"><h3>1. Formulaire</h3><p>Remplissez le formulaire d'inscription en ligne.</p><a href="https://www.cognitoforms.com/SET22/FormulaireDinscriptionSaison20262027" rel="noopener">Ouvrir le formulaire ↗</a></div>
+    <div class="card"><h3>2. Dossier</h3><p>Téléchargez et complétez le dossier d'inscription.</p><a href="http://www.escrime-thionville.fr/medias/files/dossier-inscriptions-2026-2027.pdf" rel="noopener">Dossier 2026-2027 (PDF) ↗</a></div>
+    <div class="card"><h3>3. Santé</h3><p>Pour les mineurs, remplissez le questionnaire de santé.</p><a href="http://www.escrime-thionville.fr/medias/files/qs-sportif-mineur.pdf" rel="noopener">Questionnaire mineur (PDF) ↗</a></div>
+   </div>
+  </div>
+ </section>
+ <section class="blk">
+  <div class="wrap">
+   <h2>Inscription en ligne</h2>
+   <div id="insc"></div>
+  </div>
+ </section>
+ <section class="blk alt">
+  <div class="wrap">
+   <h2>Tarifs 2026-2027</h2>
+   <div class="price" id="tarifs"></div>
+   <p style="margin-top:16px;font-size:.92rem">Les totaux ci-dessus additionnent cotisation club et licence FFE, pour faciliter la lecture. La cotisation comprend l'adhésion au club, la licence FFE et l'assurance FFE obligatoire.</p>
+   <p>Paiement : RIB communiqué par e-mail sur demande à <a href="mailto:escrime.thionville@dbmail.com">escrime.thionville@dbmail.com</a>. Le règlement peut être fait en quatre fois maximum (voir le <a href="#reglement-interieur">règlement intérieur</a>).</p>
+   <div class="note"><b>Certificat médical.</b> Pour les mineurs, un certificat n'est pas nécessaire sauf si une réponse du questionnaire de santé est « oui ». <a href="#reglementation">Voir les catégories d'âge</a>.</div>
+  </div>
+ </section>
+</div>
+
+<!-- COMPETITIONS -->
+<div class="page" id="p-calendrier" data-title="Calendrier">
+ <div class="pagehead"><div class="wrap"><h1>Calendrier</h1><p>Cours et compétitions de la saison 2026-2027.</p></div></div>
+ <section class="blk"><div class="wrap"><div id="calpage"></div></div></section>
+</div>
+<div class="page" id="p-competitions" data-title="Compétitions">
+ <div class="pagehead"><div class="wrap"><h1>Compétitions</h1><p>Calendrier 2026-2027. Une même épreuve regroupe ses catégories.</p></div></div>
+ <section class="blk">
+  <div class="wrap">
+   <div id="volbar"></div>
+   <div id="mfil" hidden></div>
+   <div class="chips" id="when" role="group" aria-label="Période"><button class="chip" data-w="venir" aria-pressed="true">À venir</button><button class="chip" data-w="passe" aria-pressed="false">Passées</button><button class="chip" data-w="tout" aria-pressed="false">Toutes</button></div>
+   <div class="chips" id="chips" role="group" aria-label="Filtrer par catégorie"></div>
+   <div id="cal"></div>
+     </div>
+ </section>
+</div>
+
+<!-- ESCRIME -->
+<div class="page" id="p-escrime" data-title="La piste">
+ <div class="pagehead"><div class="wrap"><h1>La piste</h1><p>Où se déroulent les assauts : dimensions et tracé de la piste d'escrime.</p></div></div>
+ <section class="blk">
+  <div class="wrap">
+   <div class="sub" role="navigation" aria-label="Rubriques"><a href="#escrime" aria-current="true">La piste</a><a href="#materiel">Matériel</a><a href="#etirements">Étirements &amp; renforcement</a><a href="#reglementation">Règlements</a><a href="#reglement-interieur">Règlement intérieur</a></div>
+   <div class="grid g2" style="align-items:center">
+    <div>
+     <h2>La piste d'escrime</h2>
+     <p>La piste mesure <b>14 mètres de long</b> pour <b>1,5 à 2 mètres de large</b>. Les tireurs s'y affrontent en s'avançant et en rompant le long de cette ligne, sous le regard de l'arbitre.</p>
+     <p>À la salle d'armes de La Milliaire, le club dispose de <b>8 pistes métalliques</b> équipées de boîtiers muraux, pour l'entraînement comme pour l'organisation de rencontres.</p>
+     <div class="actions"><a class="btn" href="#materiel">Voir le matériel</a><a class="btn alt" href="#reglementation">Règlements</a></div>
+    </div>
+    <figure class="photo"><img src="img/piste.png" alt="Schéma de la piste d'escrime" width="955" height="417" loading="lazy"></figure>
+   </div>
+  </div>
+ </section>
+</div>
+
+<!-- MATERIEL -->
+<div class="page" id="p-materiel" data-title="Matériel">
+ <div class="pagehead"><div class="wrap"><h1>Matériel</h1><p>Normes de matériel par catégorie, matériel du club et règlements matériel.</p></div></div>
+ <section class="blk">
+  <div class="wrap">
+   <div class="sub" role="navigation" aria-label="Rubriques"><a href="#escrime">La piste</a><a href="#materiel" aria-current="true">Matériel</a><a href="#etirements">Étirements &amp; renforcement</a><a href="#reglementation">Règlements</a><a href="#reglement-interieur">Règlement intérieur</a></div>
+   <h2>Normes à respecter (FFE)</h2>
+   <p>Matériel autorisé par catégorie et changements à venir saison par saison. Les normes de matériel suivent le règlement « matériel et sécurité » de la FFE mis à jour en novembre 2026 ; seul le texte officiel fait foi.</p>
+   <div class="cmbtag"><b>Saison 2026-2027</b> · en vigueur, avec les changements à venir</div>
+   <div class="tw"><table class="cmb mat">
+    <thead>
+     <tr><th>Catégorie</th><th>Tenue</th><th>Masque</th><th>Sous-cuirasse</th><th>Gant</th><th>Lame</th></tr>
+    </thead>
+    <tbody>
+     <tr><th scope="row">Vétérans et seniors</th><td>350 N<span class="soon">800 N à partir de la saison 2028/29</span></td><td>350 N<span class="soon">1600 N à partir de la saison 2028/29</span></td><td>800 N</td><td>800 N au sabre<small>CE ailleurs</small></td><td>Lame 5<span class="soon">Lame maraging (FIE) à partir de la saison 2027/28</span></td></tr>
+     <tr><th scope="row">M20</th><td>350 N</td><td>350 N</td><td>800 N</td><td>800 N au sabre<small>CE ailleurs</small></td><td>Lame 5<span class="soon">Lame maraging (FIE) à partir de la saison 2028/29</span></td></tr>
+     <tr><th scope="row">M17</th><td>350 N</td><td>350 N</td><td>800 N</td><td>800 N au sabre<small>CE ailleurs</small></td><td>Lame 5<span class="soon">Lame maraging (FIE) à partir de la saison 2029/30</span></td></tr>
+     <tr><th scope="row">M15</th><td>350 N</td><td>350 N</td><td>800 N</td><td>800 N au sabre<small>CE ailleurs</small></td><td>Lame 5</td></tr>
+     <tr><th scope="row">M13</th><td>350 N</td><td>350 N</td><td>800 N</td><td>CE</td><td>Lame 2</td></tr>
+     <tr><th scope="row">M11</th><td>350 N</td><td>350 N</td><td>350 N</td><td>CE</td><td>Lame 2</td></tr>
+     <tr><th scope="row">M7 à M9</th><td>350 N</td><td>350 N</td><td>350 N</td><td>CE</td><td>Lame 0</td></tr>
+    </tbody>
+   </table></div>
+      
+   <ul class="check" style="margin-top:16px">
+    <li>Le <b>marquage CE</b> est obligatoire pour les licenciés FFE, sur un matériel mis sur le marché en 2002 ou après ; une étiquette illisible rend le matériel non conforme.</li>
+    <li>Le <b>contrôle du matériel</b> par l'arbitre devient obligatoire progressivement : aux championnats de France dès 2027-2028 (toutes catégories), puis en épreuves nationales pour les seniors et vétérans dès 2028-2029, les M20 en 2029-2030, les M17 en 2030-2031 et les M15 en 2031-2032.</li>
+   </ul>
+   <h3 style="margin-top:28px">Tailles maximales du sabre</h3>
+   <div class="tw"><table>
+    <thead><tr><th>Lame</th><th>Catégories</th><th>Longueur de lame</th><th>Longueur totale</th><th>Coquille</th></tr></thead>
+    <tbody>
+     <tr><td>Lame 0</td><td>M7 à M11</td><td>77 cm</td><td>94 cm</td><td>12,5 × 14 cm</td></tr>
+     <tr><td>Lame 2</td><td>M11 / M13</td><td>82 cm</td><td>99 cm</td><td>14 × 15 cm</td></tr>
+     <tr><td>Lame 5</td><td>M15 et plus</td><td>88 cm</td><td>105 cm</td><td>14 × 15 cm</td></tr>
+    </tbody>
+   </table></div>
+   <p class="muted" style="font-size:.88rem">Poignée : 17 cm maximum, pommeau inclus. Pour l'épée, voir le règlement officiel.</p>
+  </div>
+ </section>
+ <section class="blk alt">
+  <div class="wrap">
+   <h2>Le matériel du club</h2>
+   <div class="grid g2">
+    <div class="card"><h3>Location pour les débutants</h3><p>Un système de location permet aux débutants d'être équipés avec du matériel du club. Un chèque de caution, non encaissé, est demandé pour chaque location et restitué au retour du matériel. Un état est établi à la remise et à la restitution ; le matériel abîmé est remis en état par le club et facturé au locataire.</p></div>
+    <div class="card"><h3>Matériel obligatoire à acheter</h3><p><b>À partir de la deuxième année de pratique :</b> gant et sous-cuirasse aux normes FFE, fil de corps et fil de masque.</p><p><b>À partir de la catégorie M13</b>, pour les tireurs en compétition ayant plus de deux ans de pratique : un masque aux normes FFE.</p></div>
+    <div class="card"><h3>Lames cassées (armes du club)</h3><p>Toute lame cassée doit être signalée au maître d'armes. Première casse de l'année : remplacement gratuit. Deuxième : indemnité égale à la moitié d'une lame neuve. À partir de la troisième : indemnité égale à la valeur d'une lame neuve.</p></div>
+    <div class="card"><h3>Prendre soin du matériel</h3><p>Une part importante du budget du club sert chaque année à acheter et remplacer les équipements prêtés ou loués. Chaque tireur est invité à les ranger et à les entretenir correctement.</p></div>
+   </div>
+   <p style="margin-top:14px">Détails dans le <a href="#reglement-interieur">règlement intérieur</a> (article 7). Pour acheter du matériel en groupe, voir la <a href="#boutique">commande groupée</a> (espace membre).</p>
+  </div>
+ </section>
+ <section class="blk alt">
+  <div class="wrap">
+   <h2>Règlements matériel</h2>
+   <div class="dl">
+    <a class="ext" href="https://www.ffescrime.fr/wp-content/uploads/2023/07/2026-11-25-Reglement-materiel-2026-2027.pdf" rel="noopener">FFE — Règlement matériel et sécurité (2026-2027)</a>
+    <a class="ext" href="https://www.ffescrime.fr/wp-content/uploads/2025/11/Circulaire-Materiel-Escrime-Olympique.pdf" rel="noopener">FFE — Circulaire sur la norme tenue « escrime olympique » (novembre 2025)</a>
+    <a class="ext" href="https://static.fie.org/uploads/40/204157-book%20material%20August%202026%20ang.pdf" rel="noopener">FIE — Règlement du matériel (août 2026, en anglais)</a>
+    <a class="ext" href="https://static.fie.org/uploads/18/92801-RMATER%20fra.pdf" rel="noopener">FIE — Règlement du matériel (version française, décembre 2017)</a>
+   </div>
+   <p style="margin-top:12px">Les autres règlements (règles communes, sabre, épée, catégories d'âge) sont dans la rubrique <a href="#reglementation">Règlements</a>.</p>
+  </div>
+ </section>
+ <section class="blk">
+  <div class="wrap grid g2" style="align-items:start">
+   <div>
+    <h2>Boîtier de test de fils</h2>
+    <p>Plans pour fabriquer un boîtier de test de fils, utilisable en épée, fleuret et sabre : il permet de vérifier la continuité d'un fil de corps ou de masque avant de le remplacer.</p>
+   </div>
+   <figure class="photo"><img src="img/boitier.png" alt="Plans du boîtier de test de fils" width="1095" height="767" loading="lazy"></figure>
+  </div>
+ </section>
+</div>
+
+<div class="page" id="p-etirements" data-title="Étirements">
+ <div class="pagehead"><div class="wrap"><h1>Étirements &amp; renforcement</h1><p>Exercices adaptés à l'escrime. Environ 15 minutes par séance, chaque position tenue 20 à 30 secondes, sans douleur.</p></div></div>
+ <section class="blk">
+  <div class="wrap">
+   <div class="sub" role="navigation" aria-label="Rubriques"><a href="#escrime">La piste</a><a href="#materiel">Matériel</a><a href="#etirements" aria-current="true">Étirements &amp; renforcement</a><a href="#reglementation">Règlements</a><a href="#reglement-interieur">Règlement intérieur</a></div>
+   <div class="chips" role="group" aria-label="Zone du corps"><button class="chip" data-z="bas" aria-pressed="true">Bas du corps</button><button class="chip" data-z="haut" aria-pressed="false">Haut du corps</button><button class="chip" data-z="renfo" aria-pressed="false">Renforcement</button></div>
+
+   <div class="zone" data-z="bas">
+    <p>Liste non exhaustive d'étirements du bas du corps. Les exercices doivent être faits régulièrement dans un environnement calme. La tension doit être sensible mais non douloureuse. Ils complètent le renforcement musculaire et les étirements du haut du corps.</p>
+    <div class="ex"><div class="im"><img src="img/abducteurs.jpg" alt="Étirement des abducteurs" loading="lazy"></div><div><h3>Abducteurs</h3><p>Assis, jambe droite tendue. Fléchir la jambe gauche et poser le pied gauche à l'extérieur du genou droit. Prendre la jambe gauche entre les bras et la tirer vers l'arrière. L'étirement se ressent à l'arrière de la cuisse et dans le fessier. Deux séries de 30 secondes.</p></div></div>
+    <div class="ex"><div class="im"><img src="img/adducteurs.jpg" alt="Étirement des adducteurs, exercice 1" loading="lazy"><img src="img/adducteurs2.jpg" alt="Étirement des adducteurs, exercice 2" loading="lazy"></div><div><h3>Adducteurs</h3><p><b>Exercice 1.</b> Assis, jambes étirées et ouvertes, se pencher vers l'avant en appuyant les mains au sol. L'étirement se ressent à l'intérieur des cuisses. Deux séries de 30 secondes, en alternance avec l'exercice 2.</p><p><b>Exercice 2.</b> Assis en tailleur, plantes de pieds face à face. Attraper les pieds et repousser les genoux vers le bas avec les coudes, dos droit. Étirer en soufflant. Deux séries de 30 secondes.</p></div></div>
+    <div class="ex"><div class="im"><img src="img/chevilles.jpg" alt="Étirement de la cheville" loading="lazy"></div><div><h3>Cheville</h3><p>Assis, faire tourner la cheville dans les deux sens en l'appuyant contre la poitrine avec la main. 10 rotations dans chaque sens.</p></div></div>
+    <div class="ex"><div class="im"><img src="img/ischiaux.jpg" alt="Étirement des ischios, exercice 1" loading="lazy"><img src="img/ischio2.jpg" alt="Étirement des ischios, exercice 2" loading="lazy"></div><div><h3>Ischios</h3><p><b>Exercice 1.</b> Assis, une jambe étirée, l'autre fléchie avec la plante du pied contre la cuisse. Se pencher en avant en saisissant la cheville. Deux séries de 20 secondes par jambe.</p><p><b>Exercice 2.</b> Debout, pieds parallèles écartés largeur du bassin, jambes tendues. Pencher lentement le buste vers l'avant, bras vers le sol, en gardant le dos droit. Relâcher la nuque, tenir 30 secondes, puis remonter en déroulant le dos très lentement.</p></div></div>
+    <div class="ex"><div class="im"><img src="img/mollets.jpg" alt="Étirement du mollet" loading="lazy"></div><div><h3>Mollet</h3><p>Face à un mur, à une distance un peu supérieure à la longueur des bras. Avancer, fléchir une jambe devant et garder l'autre tendue, talon plaqué au sol. Expirer et se pencher vers le mur en gardant le corps aligné de la nuque aux talons. Le poids est sur la jambe avant, les bras fléchis.</p><p>Tenir 30 secondes puis changer de jambe. Deux séries pour débuter.</p></div></div>
+    <div class="ex"><div class="im"><img src="img/psoas.jpg" alt="Étirement du psoas iliaque" loading="lazy"></div><div><h3>Psoas iliaque</h3><p>Debout, en position stable, réaliser une fente et tenir la position en avançant le genou avant au-dessus de la cheville, buste droit. Plus la jambe arrière est tendue, plus l'étirement est prononcé. Tenir 15 secondes, deux séries.</p></div></div>
+    <div class="ex"><div class="im"><img src="img/quadriceps.jpg" alt="Étirement du quadriceps, exercice 1" loading="lazy"><img src="img/quadriceps2.jpg" alt="Étirement du quadriceps, exercice 2" loading="lazy"></div><div><h3>Quadriceps</h3><p><b>Exercice 1.</b> Debout, attraper le pied, plier le genou puis le baisser en gardant le bassin rentré. Serrer les fessiers renforce l'efficacité. Tenir 20 secondes puis changer de jambe. Deux séries pour débuter.</p><p><b>Exercice 2.</b> S'asseoir sur les talons, se pencher en arrière et poser les mains au sol, paumes vers l'intérieur. Pousser le bassin vers le haut en tendant les bras. Tenir 20 secondes.</p></div></div>
+    <div class="ex"><div class="im"><img src="img/chaine-posterieure.jpg" alt="Étirement de la chaîne postérieure" loading="lazy"><img src="img/attention.png" alt="Attention" loading="lazy" style="max-width:120px"></div><div><h3>Chaîne postérieure</h3><p><b>Si vous ne devez faire qu'un exercice, faites celui-là.</b></p><p>Allongé sur le dos, fessiers contre un mur, corps perpendiculaire au mur. Jambes verticales, chevilles et genoux joints. Étirer la nuque en rentrant le menton et tirer les pointes de pieds vers le sol. Bras le long du corps, paumes vers le plafond. Respirer lentement par le ventre. Tenir 1 à 2 minutes.</p><p><b>Variante.</b> Bras en croix, paumes au sol, mains bien plaquées. Pointes de pieds vers les genoux, pousser les talons contre le mur, menton vers la poitrine sans décoller la nuque. Respirer naturellement, tenir 1 minute.</p><p><b>Attention :</b> à ne pas faire en cas de douleurs lombaires aiguës.</p></div></div>
+   </div>
+
+   <div class="zone" data-z="haut" hidden>
+    <p>Liste non exhaustive d'étirements du haut du corps adaptés à l'escrime. Mêmes consignes : régularité, calme, environ 15 minutes, 20 à 30 secondes par position, sans douleur.</p>
+    <div class="ex"><div class="im"><img src="img/poignets.jpg" alt="Étirement des poignets" loading="lazy"></div><div><h3>Poignets</h3><p>Joindre les deux mains et effectuer 15 rotations dans un sens puis dans l'autre.</p></div></div>
+    <div class="ex"><div class="im"><img src="img/epaules.jpg" alt="Étirement des pectoraux" loading="lazy"></div><div><h3>Pectoraux</h3><p>Monter les coudes à hauteur des épaules, mains sur la poitrine. Épaules bien relâchées, placer les coudes en arrière et rapprocher les omoplates. Trois séries de 10 secondes.</p></div></div>
+    <div class="ex"><div class="im"><img src="img/epaules9.jpg" alt="Étirement du triceps, exercice 1" loading="lazy"><img src="img/epaules10.jpg" alt="Étirement du triceps, exercice 2" loading="lazy"></div><div><h3>Triceps</h3><p><b>Exercice 1.</b> Assis ou debout, passer le bras derrière la tête, saisir le coude avec l'autre main et le tirer vers la nuque. Deux séries de 20 secondes par bras.</p><p><b>Exercice 2.</b> Debout ou assis, poser le bras sur l'épaule opposée et étirer avec l'autre main. Deux séries de 20 secondes par bras.</p></div></div>
+    <div class="ex"><div class="im"><img src="img/epaules4.jpg" alt="Étirement des biceps, exercice 1" loading="lazy"><img src="img/bras.jpg" alt="Étirement des biceps, exercice 2" loading="lazy"></div><div><h3>Biceps</h3><p><b>Exercice 1.</b> Entrelacer les mains paumes vers l'avant, puis étirer les bras vers l'avant. Deux séries de 15 secondes.</p><p><b>Exercice 2.</b> Debout, bras étendu à l'horizontale, prendre appui sur une colonne et tourner le torse pour étirer le bras. Tenir 30 secondes.</p></div></div>
+    <div class="ex"><div class="im"><img src="img/cou.jpg" alt="Étirement du cou" loading="lazy"></div><div><h3>Cou</h3><p>Debout ou assis, mains entrelacées derrière la tête, au-dessus de la nuque. Baisser la tête sans bouger le tronc jusqu'à ce que le menton touche la poitrine.</p></div></div>
+    <div class="ex"><div class="im"><img src="img/intercostaux.jpg" alt="Étirement des intercostaux, exercice 1" loading="lazy"><img src="img/dos2.jpg" alt="Étirement des intercostaux, exercice 2" loading="lazy"></div><div><h3>Intercostaux</h3><p><b>Exercice 1.</b> Jambes légèrement écartées, bras étirés, se pencher d'un côté puis de l'autre. Tenir 20 secondes, deux séries.</p><p><b>Exercice 2.</b> Assis ou debout, incliner le buste d'un côté puis de l'autre en tenant le coude avec la main. Tenir 20 secondes.</p></div></div>
+   </div>
+
+   <div class="zone" data-z="renfo" hidden>
+    <div class="card"><h3>Renforcement musculaire</h3><p>Série d'exercices de renforcement adaptés à la pratique de l'escrime, pour développer la puissance musculaire et améliorer l'explosivité.</p></div>
+   </div>
+  </div>
+ </section>
+</div>
+
+<!-- REGLEMENTATION -->
+<div class="page" id="p-reglementation" data-title="Règlements">
+ <div class="pagehead"><div class="wrap"><h1>Règlements</h1><p>Catégories d'âge, règles d'un assaut, arbitrage et règlements techniques FFE.</p></div></div>
+ <section class="blk">
+  <div class="wrap">
+   <div class="sub" role="navigation" aria-label="Rubriques"><a href="#escrime">La piste</a><a href="#materiel">Matériel</a><a href="#etirements">Étirements &amp; renforcement</a><a href="#reglementation" aria-current="true">Règlements</a><a href="#reglement-interieur">Règlement intérieur</a></div>
+   <h2>Catégories d'âge</h2>
+   <p>Années de naissance par catégorie pour les saisons 2026-2027 à 2028-2029, et surclassements possibles. Les niveaux 1 et 2 correspondent à la première et à la deuxième année dans la catégorie.</p>
+   <div class="tw"><table class="cmb agetbl">
+    <thead>
+     <tr><th rowspan="2">Catégorie</th><th rowspan="2">Niv.</th><th colspan="3">Année de naissance</th><th colspan="2">Surclassement</th></tr>
+     <tr><th>2026-2027<small>saison en cours</small></th><th>2027-2028</th><th>2028-2029</th><th>Possible</th><th>Vers</th></tr>
+    </thead>
+    <tbody>
+     <tr class="first"><th scope="rowgroup" rowspan="5" class="cg">Vétérans</th><td class="lv">4</td><td class="cur">1957 et avant</td><td>1958 et avant</td><td>1959 et avant</td><td rowspan="5">Non</td><td rowspan="5">—</td></tr>
+<tr><td class="lv">3</td><td class="cur">1958 à 1967</td><td>1959 à 1968</td><td>1960 à 1969</td></tr>
+<tr><td class="lv">2</td><td class="cur">1968 à 1977</td><td>1969 à 1978</td><td>1970 à 1979</td></tr>
+<tr><td class="lv">1</td><td class="cur">1978 à 1987</td><td>1979 à 1988</td><td>1980 à 1989</td></tr>
+<tr><td class="lv">+35</td><td class="cur">1988 à 1992</td><td>1989 à 1993</td><td>1990 à 1994</td></tr>
+<tr class="first"><th scope="rowgroup" rowspan="1" class="cg">Seniors</th><td class="lv"></td><td class="cur">2006 et avant</td><td>2007 et avant</td><td>2008 et avant</td><td rowspan="1">Non</td><td rowspan="1">—</td></tr>
+<tr class="first"><th scope="rowgroup" rowspan="1" class="cg">M23 CEE</th><td class="lv"></td><td class="cur">2004 et après</td><td>2005 et après</td><td>2006 et après</td><td rowspan="1">Non</td><td rowspan="1">—</td></tr>
+<tr class="first"><th scope="rowgroup" rowspan="3" class="cg">M20</th><td class="lv">3</td><td class="cur">2007</td><td>2008</td><td>2009</td><td rowspan="3">Simple</td><td rowspan="3">Senior</td></tr>
+<tr><td class="lv">2</td><td class="cur">2008</td><td>2009</td><td>2010</td></tr>
+<tr><td class="lv">1</td><td class="cur">2009</td><td>2010</td><td>2011</td></tr>
+<tr class="first"><th scope="rowgroup" rowspan="2" class="cg">M17</th><td class="lv">2</td><td class="cur">2010</td><td>2011</td><td>2012</td><td rowspan="2">Simple / double</td><td rowspan="2">M20, Senior</td></tr>
+<tr><td class="lv">1</td><td class="cur">2011</td><td>2012</td><td>2013</td></tr>
+<tr class="first"><th scope="rowgroup" rowspan="2" class="cg">M15</th><td class="lv">2</td><td class="cur">2012</td><td>2013</td><td>2014</td><td rowspan="2">Simple / double</td><td rowspan="2">M17, M20</td></tr>
+<tr><td class="lv">1</td><td class="cur">2013</td><td>2014</td><td>2015</td></tr>
+<tr class="first"><th scope="rowgroup" rowspan="2" class="cg">M13</th><td class="lv">2</td><td class="cur">2014</td><td>2015</td><td>2016</td><td>Simple</td><td>M15</td></tr>
+<tr><td class="lv">1</td><td class="cur">2015</td><td>2016</td><td>2017</td><td>Simple (form. double)</td><td>M15</td></tr>
+<tr class="first"><th scope="rowgroup" rowspan="2" class="cg">M11</th><td class="lv">2</td><td class="cur">2016</td><td>2017</td><td>2018</td><td>Simple (form. double)</td><td>M13</td></tr>
+<tr><td class="lv">1</td><td class="cur">2017</td><td>2018</td><td>2019</td><td>Non</td><td>—</td></tr>
+<tr class="first"><th scope="rowgroup" rowspan="2" class="cg">M9</th><td class="lv">2</td><td class="cur">2018</td><td>2019</td><td>2020</td><td rowspan="2">Non</td><td rowspan="2">—</td></tr>
+<tr><td class="lv">1</td><td class="cur">2019</td><td>2020</td><td>2021</td></tr>
+<tr class="first"><th scope="rowgroup" rowspan="2" class="cg">M7</th><td class="lv">2</td><td class="cur">2020</td><td>2021</td><td>2022</td><td rowspan="2">Non</td><td rowspan="2">—</td></tr>
+<tr><td class="lv">1</td><td class="cur">2021</td><td>2022</td><td>2023</td></tr>
+<tr class="first"><th scope="rowgroup" rowspan="1" class="cg">M5</th><td class="lv"></td><td class="cur">2022 et après</td><td>2023 et après</td><td>2024 et après</td><td rowspan="1">Non</td><td rowspan="1">—</td></tr>
+    </tbody>
+   </table></div>
+      <h2 style="margin-top:40px">Conditions d'un assaut</h2>
+   <p>Nombre de touches, durée des assauts, rencontres par équipes et dimensions de la piste, par catégorie. Le matériel autorisé est détaillé dans la rubrique <a href="#materiel">Matériel</a>.</p>
+   <div class="tw"><table class="cmb asl">
+    <thead>
+     <tr><th>Catégorie</th><th>Poule</th><th>Tableau (TED)</th><th>Équipes</th><th>Piste</th></tr>
+    </thead>
+    <tbody>
+     <tr class="first"><th scope="row">Vétérans</th><td rowspan="4"><b>5 touches</b><small>3 min</small></td><td><b>10 touches</b><small>2 × 3 min, pause 1 min</small></td><td><b>9 matchs de 5 touches</b></td><td rowspan="5"><b>14 m</b><small>largeur 1,5 à 2 m</small></td></tr>
+     <tr><th scope="row">M17 à seniors</th><td><b>15 touches</b><small>3 × 3 min, pause 1 min, ou pause 1 min à 8 touches pour le sabre</small></td><td><b>45 touches</b><small>9 relais de 5 touches, 3 min</small></td></tr>
+     <tr><th scope="row">M15<small>fleuret, épée</small></th><td><b>10 touches</b><small>2 × 3 min, pause 1 min</small></td><td><b>36 touches</b><small>9 relais de 4 touches, 3 min</small></td></tr>
+     <tr><th scope="row">M15<small>sabre</small></th><td><b>15 touches</b><small>pause 1 min à 8 touches</small></td><td><b>45 touches</b><small>9 relais de 5 touches</small></td></tr>
+     <tr class="first"><th scope="row">M13<small>sabre</small></th><td><b>5 touches</b></td><td><b>10 touches</b><small>pause 1 min à 5 touches</small></td><td rowspan="2"><b>36 touches</b><small>9 relais de 4 touches, 3 min</small></td></tr>
+     <tr><th scope="row">M13<small>fleuret, épée</small></th><td><b>4 touches</b><small>3 min</small></td><td><b>8 touches</b><small>2 × 3 min, pause 1 min</small></td><td rowspan="3"><b>10 m</b><small>largeur 1,5 à 2 m</small></td></tr>
+     <tr class="first"><th scope="row">M11</th><td><b>4 touches</b><small>2 min</small></td><td><b>8 touches</b><small>2 × 2 min, pause 1 min<br>pause à 4 touches au sabre</small></td><td><b>27 touches</b><small>9 relais de 3 touches, 2 min</small><small>36 touches au sabre</small></td></tr>
+     <tr><th scope="row">M7 à M9</th><td><b>3 touches</b><small>2 min</small></td><td><b>6 touches</b><small>2 × 2 min, pause 1 min</small></td><td><b>« Relais à l'italienne »</b><small>2 ou 3 tireurs, relais de 4 touches</small></td></tr>
+     <tr class="eveil"><th scope="row">M5</th><td colspan="4">Éveil escrime</td></tr>
+    </tbody>
+   </table></div>
+      <h2 style="margin-top:40px">Arbitrage</h2>
+   <div class="dl">
+    <a href="http://www.escrime-thionville.fr/medias/files/formation-arbitre-fleuret-sabre1496506219.pdf" rel="noopener">Formation d'arbitre — fleuret et sabre (2017-2018)</a>
+    <a href="http://www.escrime-thionville.fr/medias/files/formation-arbitre-epee658586142.pdf" rel="noopener">Formation d'arbitre — épée (2017-2018)</a>
+   </div>
+   <h2 style="margin-top:40px">Règlements FFE 2026-2027</h2>
+   <div class="dl">
+    <a class="ext" href="https://www.ffescrime.fr/wp-content/uploads/2025/09/RS-Sabre-2026-09-22.pdf" rel="noopener">Règlement sportif sabre (mise à jour du 22/09/2026)</a>
+    <a class="ext" href="https://www.ffescrime.fr/wp-content/uploads/2025/09/RS-Epee-2026-09-22.pdf" rel="noopener">Règlement sportif épée (mise à jour du 22/09/2026)</a>
+    <a class="ext" href="https://www.ffescrime.fr/wp-content/uploads/2023/07/2026-11-25-Reglement-materiel-2026-2027.pdf" rel="noopener">Règlement matériel et sécurité (mise à jour du 25/11/2026)</a>
+   </div>
+  </div>
+ </section>
+</div>
+
+<div class="page" id="p-reglement-interieur" data-title="Règlement intérieur">
+ <div class="pagehead"><div class="wrap"><h1>Règlement intérieur</h1><p>Société d’Escrime de Thionville — approuvé par l’assemblée générale ordinaire du 22 novembre 2018.</p></div></div>
+ <section class="blk">
+  <div class="wrap" style="max-width:860px">
+   <div class="sub" role="navigation" aria-label="Rubriques"><a href="#escrime">La piste</a><a href="#materiel">Matériel</a><a href="#etirements">Étirements &amp; renforcement</a><a href="#reglementation">Règlements</a><a href="#reglement-interieur" aria-current="true">Règlement intérieur</a></div>
+   <p class="dlrow"><a class="btn" href="docs/reglement-interieur-set.pdf" target="_blank" rel="noopener">Télécharger le règlement intérieur (PDF)</a></p>
+   <div class="ritext"><details open><summary>Article 1er. - Objet</summary><div class="in"><p>Le présent règlement intérieur a pour objet de préciser et de compléter les statuts du club.</p><p>L’adhésion à la Société d’Escrime de Thionville (association de Loi 1901) implique l’acceptation et le respect des règles indiquées dans le présent règlement. Il peut être modifié par le le Comité Directeur ou sur proposition de l’Assemblée Générale à la demande d’au moins un quart des membres.</p></div></details><details><summary>Article 2. - Règlement</summary><div class="in"><p>Ce règlement a force obligatoire à l’égard de tout membre adhérent de l’association, des représentants légaux des adhérents mineurs ainsi qu’à l’égard de tout autre membre souhaitant accéder à la salle d’armes.</p><p>Le règlement intérieur ne peut comporter des dispositions contraires aux statuts ou en restreindre la portée. Chaque adhérent, membre actif, dirigeant ou membre d’honneur doit disposer d’un exemplaire du présent règlement intérieur dont une copie est affichée obligatoirement dans la salle d’armes ou mis à disposition sur demande.</p><p>La charte du tireur, qui complète le présent règlement intérieur doit obligatoirement, être paraphée par chaque tireur. Cette charte est affichée dans la salle d'armes et une copie peut être obtenue sur simple demande.</p></div></details><details><summary>Article 3. - Cotisation</summary><div class="in"><p>Les membres adhérents doivent s’acquitter d’une cotisation annuelle qui doit être verser au maximum 15 jours après l’inscription.</p><p>Cette cotisation est payable en une ou plusieurs échéances (Maximum 4). Dans l’hypothèse d’un paiement en plusieurs échéances, les chèques seront remis dès l’inscription.</p><p>Le remboursement de tout ou partie de la cotisation en cours d’année ne peut s’effectuer qu’en cas de force majeure (raison médicale, mutation professionnelle etc.) sur présentation d’un justificatif et après approbation par le comité directeur. Le montant annuel de la licence FFE et de l’assurance obligatoire ne feront l’objet d’aucun remboursement.</p><p>Chaque membre de l’association peut participer aux Assemblées Générales à condition d’être à jour de ses cotisations. Chaque membre dispose d’une voix. Les mineurs sont représentés par leurs parents, qui disposent d’autant de voix que d’enfant(s) inscrit(s).</p></div></details><details><summary>Article 4. – Comptabilité et comptes</summary><div class="in"><p>Le trésorier établit un état récapitulatif des résultats (recettes, dépenses, résultats, situation financière) qui est présenté lors de l’assemblée générale. L’exercice comptable est clos au 30 juin de chaque année.</p><p>Les comptes, tenus par le trésorier, sont vérifiés annuellement par un vérificateur aux comptes qui présente un rapport écrit sur ses opérations de vérification, lors de l’assemblée générale ordinaire du club. Le vérificateur est élu pour 4 ans par l’assemblée générale et son mandat est reconductible.</p></div></details><details><summary>Article 5. - Licence et Assurance</summary><div class="in"><p>La licence FFE et l’assurance fédérale sont obligatoires et souscrites au moment de l’inscription. L’assurance couvre les accidents corporels, l’assistance, ainsi que la responsabilité civile des assurés pendant les cours, compétitions et déplacements.</p><p>Les adhérents bénéficient de cette assurance dès lors qu’ils ont remis à l’association un certificat médical de non contre-indication à la pratique de l’escrime en club et en compétition, signé par leur médecin, datant de moins de trois mois ou à défaut qu’ils disposent d’un certificat médical de moins de 3 ans et qu’ils aient complété le formulaire d’auto-évaluation Cerfa 15699*01.</p><p>En cas de non fourniture du certificat, le Maître d’armes refusera l’accès au cours. En cas d’accident, le Maître d’armes a l’entière délégation des adhérents et des parents, pour les enfants mineurs, pour prendre les décisions qui lui paraissent les plus appropriées.</p></div></details><details><summary>Article 6. - Séances d’Essai</summary><div class="in"><p>Tout nouvel adhérent à la possibilité d’effectuer 3 séances d’essai gratuites avant de procéder à son inscription définitive, ceci afin de découvrir le club et l’escrime.</p></div></details><details><summary>Article 7. - Matériel et Équipement</summary><div class="in"><p>La pratique de l’escrime nécessite l’utilisation d’équipement spécifique et obligatoire (veste, sous-veste, pantalon...). Ce matériel doit être conforme à la réglementation de la FFE en fonction des catégories d’âge. Tous les tireurs, y compris les débutants en séance d’essai, doivent avoir un équipement conforme, quel que soit le type d’entraînement.</p><p>Un système de location permet aux débutants d’être équipés avec du matériel du club.</p><p>Un chèque de caution est à fournir pour chaque location de matériel. Les chèques de caution, non encaissés, seront restitués au retour du matériel.</p><p>Lors de la remise et de la restitution du matériel, un état est établi. Le matériel abîmé fera l’objet d’une remise en état par le club qui sera facturée au locataire.</p><p>Par ailleurs chaque année, une partie importante du budget de la SET est consacré à l’acquisition et au remplacement des équipements loués ou prêtés. Il est donc demandé à chaque tireur de prendre soin des équipements mis à sa disposition, de contribuer à leur rangement dans de bonnes conditions et de veiller à leur entretien.</p><h3>Remplacement des lames cassées (armes du club).</h3><p>Toute lame cassée à l’entraînement ou en compétition doit être impérativement signalée au maître d’armes qui le notifiera dans un registre.</p><ul><li>S’il s’agit du premier bris de lames de l’année pour le tireur en cause, la SET remplacera la lame par une lame standard neuve sans frais pour le tireur;</li><li>S’il s’agit du deuxième bris de lame de l’année pour le tireur en cause, la SET remplacera la lame par une lame standard neuve et demandera au tireur une indemnité forfaitaire égale à la moitié de la valeur d’une lame neuve.</li><li>À partir du troisième bris de lame de l’année pour le tireur en cause, la SET remplacera la lame par une lame standard neuve et demandera au tireur une indemnité égale à la valeur d’une lame neuve.</li></ul><h3>Matériel obligatoire</h3><p>Pour tous les tireurs, l’achat du matériel suivant est obligatoire</p><ul><li>À partir de la deuxième année de pratique: gant + sous-cuirasse aux normes FFE; fil de corps et fil de masque</li><li>À partir de la catégorie M13, pour tous ceux pratiquant en compétition et ayant plus de deux années de pratique: un masque aux normes FFE.</li></ul></div></details><details><summary>Article 8. - Participation au cours</summary><div class="in"><p>Les cours débutent aux horaires établis en début d’année par le maître d’armes. Il est demandé à chaque tireur d’arriver suffisamment tôt afin de pouvoir passer sa tenue avant le début de la séance. De même, il n’est pas souhaitable de partir avant la fin de la séance sauf accord du maître d’armes.</p><p>Le maître d’armes se réserve le droit de refuser l’accès à la salle d’armes à tout membre actif perturbant le bon déroulement des séances. Il est ici rappelé que les parents et accompagnateurs doivent s’assurer de la présence du maître d’armes avant de prendre congé de leur enfant et doivent être présents à la salle d’armes à la fin des cours.</p></div></details><details><summary>Article 9. – Frais de déplacement</summary><div class="in"><p>La SET ne prend pas en charge les frais occasionnés par les déplacements des tireurs en compétition, stage ou formation.</p><p>Dans le cas d’un covoiturage, les frais engagés ne sont pas remboursés par la SET. Toutefois, les frais kilométriques de transports et les frais de péage ouvrent droit à une réduction d’impôt au titre de « dons d’un particulier à une association ». Les conditions d’éligibilité, les modalités d’application ainsi que le barème de remboursement sont décrits dans l’<a href="#reglement-interieur">annexe 1</a> du présent règlement intérieur.</p><p>Dans certains cas, la SET organise des déplacements collectifs. Une participation aux frais de transport et/ou hébergement est demandée pour chaque personne (tireur ou accompagnant) désireuse d’utiliser ce service. Le règlement des frais doit impérativement intervenir avant le départ, pour le lieu de la compétition, du stage ou de la formation.</p><p>Par ailleurs, tout ou partie des frais de déplacements, des Maîtres d’armes pour des compétitions de niveau national, peut faire l’objet d’une demande de participation financière à la charge des tireurs participants.</p><p>Chaque tireur doit s’acquitter du montant des frais d’engagement en compétition, auprès du club organisateur. Seuls les compétitions par équipes sont prises en charge par le club.</p></div></details><details><summary>Article 10. - Discipline</summary><div class="in"><p>Tout manquement à l’esprit sportif, toute atteinte à l’intégrité ou à l’honneur d’un cadre, dirigeant ou autre membre, tout manquement aux statuts, au présent règlement et aux règlements particuliers, tout acte de nature à entraver le fonctionnement de l’association peut entraîner des sanctions à l’égard de son ou ses auteurs.</p><p>Les sanctions qui peuvent être prononcées, avec ou sans sursis, sont:</p><ul><li>Avertissement,</li><li>Blâme,</li><li>Pénalités sportives,</li><li>Suspension,</li><li>Exclusion temporaire de l’association,</li><li>Exclusion définitive de l’association.</li></ul></div></details><details><summary>Article 11. - RGPD et respect de la vie privée</summary><div class="in"><p>Le règlement nᵒ2016/679, dit règlement général sur la protection des données (RGPD) renforce et unifie la protection des données pour les citoyens au sein de l'Union Européenne. À ce titre, chaque adhérent du club peut, à tout moment, demander l’ensemble des données, le concernant, détenues par le club. Il peut également décider de ne plus figurer sur le site internet du club, sur le site internet de la FFE et sur les réseaux sociaux. Dans ce cas, toutes les informations le concernant seront supprimées (nom, prénom, photo).</p></div></details><details><summary>Article 12. - Approbation</summary><div class="in"><p>Le présent règlement intérieur est approuvé par l’assemblée générale ordinaire du 22 Novembre 2018</p></div></div></details><details class="annexe"><summary>Annexe n°1 — Reçu fiscal pour les frais de déplacement</summary><div class="in"><p class="dlrow"><a class="btn" href="docs/annexe-1-du-ri.pdf" target="_blank" rel="noopener">Télécharger l’annexe 1 (PDF)</a></p><details class="sub2"><summary>Article 1er . – Objet</summary><div class="in"><p>La présente annexe décrit les conditions d’éligibilité ainsi que les démarches à effectuer par les requérants en vue de l’obtention d’un reçu fiscal au titre des dons aux organismes d’intérêt général conformément à l’article 200 du code général des impôts (CGI).</p></div></details><details class="sub2"><summary>Article 2. – Conditions d’éligibilité</summary><div class="in"><p>Une fois par an, sur demande écrite de l’intéressé, la Société d’Escrime de Thionville peut établir un reçu fiscal au titre des dons aux organismes d’intérêt général (formulaire CERFA 11580*03) à toute personne ayant utilisé son véhicule personnel, à titre gratuit et sans contrepartie, pour les motifs suivants :</p><ul><li>Transport et accompagnement de tireurs lors de déplacements pour des compétitions et ou des stages (à l’exclusion du transport exclusif d’un membre de sa famille)</li><li>Transport et accompagnement d’arbitre(s)</li><li>Transport et/ou accompagnement d’un maitre d’armes</li></ul><p>Préalablement à sa demande, l’intéressé devra expressément établir et fournir à l’association un courrier de renoncement au remboursement écrit et signé par lui, ainsi que les preuves justificatives de ses dépenses (ticket de péage, ticket de parking etc…). Les éventuelles contraventions résultant du non-respect du code de la route ne pourront donner droit à déclaration ; de même sont également exclus des déclarations, les frais de restauration et d’hébergement.</p><p>Le calcul des frais kilométriques sera établi sur base du barème annuel en vigueur (0.308 €/km en 2018).</p></div></details><details class="sub2"><summary>Article 3. – Formulaire de renoncement à remboursement</summary><div class="in"><p>Les courriers de renoncement sont à adresser au président(e) de l’association en utilisant le modèle ci-après. Pour être recevable, les demandes doivent impérativement préciser les lieux et dates des déplacements ainsi que les noms des personnes transportées.</p><div class="lettre"><p>Prénom et Nom<br>Adresse<br>Code postal Ville</p><p>Monsieur le Président<br>de la Société d’Escrime de Thionville<br>71, rue Paul ALBERT<br>57100 Thionville</p><p>A ..., le ...</p><p><b>Objet : Renonciation au droit de remboursement de frais</b></p><p>Monsieur Le Président,</p><p>Par la présente, je vous confirme renoncer expressément au remboursement des frais engagés dont le détail est le suivant :</p><ul><li>Préciser les lieux et dates des déplacements ainsi que les noms des personnes transportées</li></ul><p>Je souhaite que cet abandon soit considéré comme un don et vous remercie de bien vouloir m'adresser le reçu fiscal correspondant afin que je puisse bénéficier de la réduction d'impôt prévue à l'article 200 du CGI.</p><p>Je vous prie d'agréer, Madame La Présidente / Monsieur Le Président, mes salutations distinguées.</p><p>Signature</p></div></div></div></details></div></details>
+  </div>
+ </section>
+</div>
+
+<!-- BOUTIQUE -->
+<div class="page" id="p-boutique" data-title="Boutique">
+ <div class="pagehead"><div class="wrap"><h1>Boutique</h1><p>La boutique du club, la commande groupée de matériel et le suivi de vos commandes.</p></div></div>
+ <section class="blk"><div class="wrap" id="boutique-body"></div><div class="shop" id="shop" hidden></div></section>
+</div>
+
+<!-- ESPACE MEMBRE -->
+<div class="page" id="p-espace-membre" data-title="Espace membre">
+ <div class="pagehead"><div class="wrap"><h1>Espace membre</h1><p>Réservé aux adhérents, à leurs tuteurs et au bureau.</p></div></div>
+ <section class="blk"><div class="wrap grid g2">
+  <div class="login card">
+   <span class="lock">Accès réservé</span>
+   <h3 style="margin-top:10px">Connexion</h3>
+   <label for="lg">Identifiant</label><input id="lg" placeholder="Votre e-mail">
+   <label for="pw">Mot de passe</label><input id="pw" type="password" placeholder="••••••••">
+   <div class="actions"><button class="btn" id="lg-go">Se connecter</button></div>
+   <p class="hint">Pas encore de compte ? <a href="#inscription">Inscrivez-vous</a> : le compte est créé à l'inscription.</p>
+  </div>
+  <div class="card dk">
+   <h3>Accès de démonstration</h3>
+   <p>Le prototype n'a pas de vraie connexion. Choisissez un profil pour explorer :</p>
+   <div class="logins">
+    <button class="btn" data-demo="adulte">Adhérent adulte</button>
+    <button class="btn" data-demo="tuteur">Tuteur de 2 enfants</button>
+    <button class="btn" data-demo="maitre">Maître d'armes</button>
+    <button class="btn" data-demo="dirigeant">Dirigeant</button>
+    <button class="btn alt" data-demo="admin" style="background:#fff;color:#111">Administrateur</button>
+   </div>
+  </div>
+ </div></section>
+</div>
+
+<div class="page" id="p-membre" data-title="Mon espace">
+ <div class="pagehead"><div class="wrap"><h1>Mon espace</h1><p>Votre foyer, vos adhérents et le suivi de leurs inscriptions.</p></div></div>
+ <section class="blk"><div id="membre-body"></div></section>
+</div>
+
+<div class="page" id="p-admin" data-title="Administration">
+ <div class="pagehead"><div class="wrap"><h1>Administration</h1><p>Gérer le contenu du site, les adhérents, les inscriptions et les commandes.</p></div></div>
+ <section class="blk"><div id="admin-body"></div></section>
+</div>
+
+<!-- PARTENAIRES -->
+<div class="page" id="p-partenaires" data-title="Partenaires">
+ <div class="pagehead"><div class="wrap"><h1>Nos partenaires</h1><p>Ils soutiennent le club. Merci à eux.</p></div></div>
+ <section class="blk">
+  <div class="wrap">
+   <h2>Sponsors</h2>
+   <div class="partners">
+    <a class="pt txt" href="https://www.ecoutervoir.fr/trouver-un-magasin/terville/" rel="noopener"><span>Écouter Voir</span><small>17 chemin du Linkling, Terville</small></a>
+    <a class="pt" href="https://www.ogbl.lu/" rel="noopener"><img src="img/p-ogbl.png" alt="OGBL Frontaliers Français, section Thionville-Metz" loading="lazy"></a>
+    <div class="pt"><img src="img/p-table-oscar.jpg" alt="La Table d'Oscar" loading="lazy"></div>
+    <div class="pt txt"><span>Les Délices d'Hélène</span></div>
+    <div class="pt txt"><span>Jeff de Bruges</span></div>
+   </div>
+   <h2 style="margin-top:40px">Partenaires institutionnels</h2>
+   <div class="partners">
+    <div class="pt"><img src="img/p-thionville.svg" alt="Ville de Thionville" loading="lazy"></div>
+    <div class="pt"><img src="img/p-agglo.png" alt="Agglomération Thionville-Fensch" loading="lazy"></div>
+    <div class="pt"><img src="img/p-moselle.png" alt="Département de la Moselle" loading="lazy"></div>
+    <div class="pt"><img src="img/p-grand-est.png" alt="Région Grand Est" loading="lazy"></div>
+   </div>
+     </div>
+ </section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="p-contact" data-title="Contact">
+ <div class="pagehead"><div class="wrap"><h1>Contact</h1><p>Une question ? Écrivez-nous.</p></div></div>
+ <section class="blk">
+  <div class="wrap grid g2">
+   <div class="card"><h3>Par e-mail</h3><p><a href="mailto:escrime.thionville@dbmail.com">escrime.thionville@dbmail.com</a></p><div class="actions" style="margin-top:6px"><a class="btn dk" href="mailto:escrime.thionville@dbmail.com">Écrire au club</a></div></div>
+   <div class="card dk"><h3>À la salle d'armes</h3><p>Centre multisports de La Milliaire<br>71 rue Paul Albert, 57100 Thionville</p><a href="#horaires">Voir les horaires</a></div>
+  </div>
+   </section>
+</div>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="grid g3">
+   <div><img src="img/logo-blanc.png" alt="SET — Société Escrime Thionville"><p>Sabre et épée à Thionville.</p></div>
+   <div><h4>Le club</h4><a href="#club">Présentation</a><br><a href="#horaires">Horaires</a><br><a href="#inscription">Inscription &amp; tarifs</a><br><a href="#competitions">Compétitions</a><br><a href="#partenaires">Partenaires</a></div>
+   <div><h4>Contact</h4>Centre multisports de La Milliaire<br>71 rue Paul Albert<br>57100 Thionville<br><a href="mailto:escrime.thionville@dbmail.com">escrime.thionville@dbmail.com</a></div>
+  </div>
+  <div class="legal">© Société d'Escrime de Thionville — depuis 1955 · Maquette de travail non publiée.</div>
+ </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="xlsx.mini.min.js"></script>
+<script src="cgembed.js"></script>
+<script src="sr-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
