@@ -428,6 +428,9 @@ table.ect .ouv{display:flex;flex-direction:column;align-items:flex-start;gap:6px
 #ifprint{display:none}
 @media print{body>*:not(#ifprint){display:none!important}#ifprint{display:block!important;font:12px/1.45 Arial,sans-serif;color:#000}#ifprint .pr{page-break-after:always}#ifprint h1{font-size:20px;margin:0}#ifprint h2{font-size:16px;margin:2px 0 10px}#ifprint h3{font-size:13px;margin:12px 0 4px;border-bottom:1px solid #000}#ifprint table{width:100%;border-collapse:collapse}#ifprint th{text-align:left;width:32%;font-weight:600;padding:3px 6px;border:1px solid #999}#ifprint td{padding:3px 6px;border:1px solid #999}#ifprint table.qs td:first-child{width:80%}#ifprint ul{list-style:none;padding:0;margin:4px 0}#ifprint .sg{margin-top:28px}}
 #ifm .fl>span{display:block}#ifm .upl small,#ifm .fl small{text-transform:none;font-weight:400;letter-spacing:0}#ifm .rad .cb{font-weight:400;font-size:.9rem}
+.shw>*{min-width:0}.shw{grid-template-columns:210px minmax(0,1fr)}.shl .shr>span:nth-child(2){min-width:0}.shl .shr .cat{flex:0 0 auto}
+@media(max-width:700px){.shw{grid-template-columns:minmax(0,1fr)!important}}
+.shl{grid-template-columns:minmax(0,1fr)}.shr>span{min-width:0}
 </style>
 </head>
 <body>
