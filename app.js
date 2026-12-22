@@ -89,7 +89,7 @@ function drawFind(){initFind();var el=$('#fy-res');if(!el)return;var v=$('#fy').
 document.addEventListener('change',function(e){if(['fy','fa','fe'].indexOf(e.target.id)>-1)drawFind()});
 document.addEventListener('click',function(e){if(e.target.id==='fclear'){['fy','fa','fe'].forEach(function(i){$('#'+i).value=''});drawFind()}});
 function evcat(a){var c=cat(a);if(c==="M5"||c==="M7")return null;return c}
-function tarNorm(){var d=[['age','',7],['age',8,9],['age',8,34],['age',35,''],['aucune'],['famille']];DB.tarifs.forEach(function(t,i){if(t.cond)return;var x=d[i]||['aucune'];t.cond=x[0];if(x[0]==='age'){t.amin=x[1];t.amax=x[2]}})}
+function tarNorm(){var d=[['age','',7],['age',8,9],['age',8,39],['age',40,''],['aucune'],['famille']];DB.tarifs.forEach(function(t){if(t.cond==='age'){if(t.amin===35&&/vétéran/i.test(t.label))t.amin=40;if(t.amax===34&&/senior/i.test(t.label))t.amax=39}});DB.tarifs.forEach(function(t,i){if(t.cond)return;var x=d[i]||['aucune'];t.cond=x[0];if(x[0]==='age'){t.amin=x[1];t.amax=x[2]}})}
 function tarFor(naiss,rank){tarNorm();var T=DB.tarifs;if(rank>0){var f=T.filter(function(t){return t.cond==='famille'})[0];if(f)return f}var age=SEASON_END-year({naiss:naiss}),best=null,bs=1e9;T.forEach(function(t){if(t.cond!=='age')return;var lo=t.amin===''||t.amin==null?-1:+t.amin,hi=t.amax===''||t.amax==null?999:+t.amax;if(age<lo||age>hi)return;if(hi-lo<bs){bs=hi-lo;best=t}});return best||T.filter(function(t){return t.cond==='age'})[0]||T[0]}
 function prix(a,rank){var t=tarFor(a.naiss,rank);return t.club+t.lic}
 function isMinor(a){if(!a.naiss)return false;var b=new Date(a.naiss),n=new Date(),ag=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))ag--;return ag<18}
