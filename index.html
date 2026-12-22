@@ -419,6 +419,15 @@ table.ect .ouv{display:flex;flex-direction:column;align-items:flex-start;gap:6px
 .shw{display:grid;grid-template-columns:210px 1fr;gap:28px;align-items:start}.shnav{display:flex;flex-direction:column;gap:4px;position:sticky;top:90px}.shnav button{text-align:left;background:transparent;border:0;border-left:3px solid transparent;padding:11px 14px;font:inherit;font-weight:600;color:#3a332e;cursor:pointer;border-radius:0 8px 8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}.shnav button:hover{background:#f4efe9}.shnav button[aria-current=page]{border-left-color:#d84315;background:#fbeee8;color:#111}.shnav i{font-style:normal;background:#d84315;color:#fff;border-radius:99px;font-size:.75rem;padding:1px 8px}.shmain{min-width:0}.sht{font-size:1.5rem;margin:0 0 12px}.utabs{display:flex;gap:4px;border-bottom:2px solid #e6dfd8;margin:0 0 16px;overflow-x:auto}.utabs button{background:transparent;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 16px;font:inherit;font-weight:600;color:#6b625b;cursor:pointer;white-space:nowrap}.utabs button[aria-selected=true]{color:#111;border-bottom-color:#d84315}.crumb{margin:0 0 6px}.lnk{background:none;border:0;padding:0;font:inherit;color:#d84315;font-weight:600;cursor:pointer}.arr{color:#a39a92;font-size:1.4rem;line-height:1}.todo{background:#d84315;color:#fff;border-radius:99px;min-width:30px;text-align:center;padding:2px 8px;font-size:.9rem}.kv{display:flex;gap:16px;padding:8px 0;border-bottom:1px solid #f0e9e2}.kv span{flex:0 0 130px;color:#6b625b}.kv b{font-weight:600}.un{color:#b45309}
 @media(max-width:800px){.shw{grid-template-columns:1fr;gap:14px}.shnav{flex-direction:row;overflow-x:auto;position:static;border-bottom:1px solid #e6dfd8}.shnav button{border-left:0;border-bottom:3px solid transparent;border-radius:0;white-space:nowrap}.shnav button[aria-current=page]{border-bottom-color:#d84315}.kv{flex-direction:column;gap:2px}}
 .shr b.todo{flex:0 0 auto}.cgn{flex:1 1 150px}@media(max-width:700px){.shr .shd{flex:0 0 100%;font-size:.8rem}.shr .num{margin-left:auto}}
+
+.insch{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}.insch .card{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.insch .card .btn{margin-top:auto}.ou{display:flex;align-items:center;justify-content:center}.ou span{font:800 1.1rem var(--h,inherit);color:#a39a92;letter-spacing:.08em;border:2px solid #e6dfd8;border-radius:99px;width:52px;height:52px;display:grid;place-items:center;background:#fff}
+@media(max-width:760px){.insch{grid-template-columns:1fr}.ou{padding:0}}
+.ifs{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 20px;overflow-x:auto}.ifs li{flex:1 1 0;min-width:84px;display:flex;flex-direction:column;gap:6px;border-top:4px solid #e6dfd8;padding-top:8px;font-size:.82rem;color:#6b625b}.ifs li i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#e6dfd8;display:grid;place-items:center;font-weight:700;font-size:.8rem}.ifs li.cur{border-top-color:#d84315;color:#111;font-weight:700}.ifs li.cur i{background:#d84315;color:#fff}.ifs li.done{border-top-color:#2e8b3d}.ifs li.done i{background:#2e8b3d;color:#fff}
+#ifm .card{margin-bottom:14px}.rq{color:#c0392b}.rad{display:flex;gap:14px;flex-wrap:wrap;padding-top:4px}.rad.col{flex-direction:column;gap:10px}.fl.bad input,.fl.bad textarea{border-color:#c0392b;background:#fdf1ef}.ferr{color:#c0392b;font-weight:600}.auts{display:grid;gap:12px;margin-top:14px}.cb.auto{display:flex;align-items:flex-start;gap:10px;font-size:.92rem;line-height:1.45;margin:0}.cb.auto input{margin-top:4px;flex:0 0 auto}.cb.auto.bad{color:#c0392b}.qsl{display:grid;gap:0}.qsr{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid #f0e9e2;font-size:.92rem}.qsr.bad{background:#fdf1ef}.qsb{display:flex;gap:12px;flex:0 0 auto}.note.ok{background:#eef8ef;border-color:#bfe0c3}.ifnav{justify-content:space-between;margin-top:20px}.ifdone{text-align:center}.ifdone .ok-i{width:56px;height:56px;border-radius:50%;background:#2e8b3d;color:#fff;font-size:1.8rem;display:grid;place-items:center;margin:0 auto 10px}.ifdone ul{text-align:left}.ifdone .actions{justify-content:center}.upl{display:grid;gap:4px}
+@media(max-width:600px){.qsr{flex-direction:column;align-items:flex-start;gap:6px}}
+#ifprint{display:none}
+@media print{body>*:not(#ifprint){display:none!important}#ifprint{display:block!important;font:12px/1.45 Arial,sans-serif;color:#000}#ifprint .pr{page-break-after:always}#ifprint h1{font-size:20px;margin:0}#ifprint h2{font-size:16px;margin:2px 0 10px}#ifprint h3{font-size:13px;margin:12px 0 4px;border-bottom:1px solid #000}#ifprint table{width:100%;border-collapse:collapse}#ifprint th{text-align:left;width:32%;font-weight:600;padding:3px 6px;border:1px solid #999}#ifprint td{padding:3px 6px;border:1px solid #999}#ifprint table.qs td:first-child{width:80%}#ifprint ul{list-style:none;padding:0;margin:4px 0}#ifprint .sg{margin-top:28px}}
+#ifm .fl>span{display:block}#ifm .upl small,#ifm .fl small{text-transform:none;font-weight:400;letter-spacing:0}#ifm .rad .cb{font-weight:400;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -622,17 +631,15 @@ table.ect .ouv{display:flex;flex-direction:column;align-items:flex-start;gap:6px
  <div class="pagehead"><div class="wrap"><h1>Inscription &amp; tarifs</h1><p>Saison 2026-2027. Trois séances d'essai gratuites.</p></div></div>
  <section class="blk">
   <div class="wrap">
-   <div class="grid g3">
-    <div class="card or"><h3>1. Formulaire</h3><p>Remplissez le formulaire d'inscription en ligne.</p><a href="https://www.cognitoforms.com/SET22/FormulaireDinscriptionSaison20262027" rel="noopener">Ouvrir le formulaire ↗</a></div>
-    <div class="card"><h3>2. Dossier</h3><p>Téléchargez et complétez le dossier d'inscription.</p><a href="http://www.escrime-thionville.fr/medias/files/dossier-inscriptions-2026-2027.pdf" rel="noopener">Dossier 2026-2027 (PDF) ↗</a></div>
-    <div class="card"><h3>3. Santé</h3><p>Pour les mineurs, remplissez le questionnaire de santé.</p><a href="http://www.escrime-thionville.fr/medias/files/qs-sportif-mineur.pdf" rel="noopener">Questionnaire mineur (PDF) ↗</a></div>
+   <h2>Comment s'inscrire ?</h2>
+   <div class="insch">
+    <div class="card or"><h3>1. Inscription en ligne</h3><p>Remplissez le formulaire directement sur le site, en 5 étapes. Il se termine par un dossier à imprimer, signer et apporter au club.</p><a class="btn" href="#inscription-en-ligne">Ouvrir le formulaire →</a></div>
+    <div class="ou" aria-hidden="true"><span>OU</span></div>
+    <div class="card"><h3>2. Dossier papier</h3><p>Téléchargez le dossier, complétez-le à la main et apportez-le au club. Il comprend le questionnaire de santé.</p><a class="btn alt" href="http://www.escrime-thionville.fr/medias/files/dossier-inscriptions-2026-2027.pdf" rel="noopener">Dossier 2026-2027 (PDF) ↗</a></div>
    </div>
-  </div>
- </section>
- <section class="blk">
-  <div class="wrap">
-   <h2>Inscription en ligne</h2>
-   <div id="insc"></div>
+   <div class="card" style="margin-top:20px"><h3>Dans tous les cas, à apporter au club</h3>
+    <ul class="ul"><li>Le <b>dossier papier</b> (imprimé depuis le formulaire en ligne, ou téléchargé), complété, daté et signé.</li><li>Le <b>questionnaire de santé</b> rempli. Il reste chez vous : le club ne reçoit que l'attestation signée. Pour un mineur, l'enfant le remplit avec ses parents.</li><li>Un <b>certificat médical</b> de moins d'un an si au moins une réponse est « oui », ou pour un adulte à sa première inscription.</li><li>Le <b>règlement</b> de la cotisation, et un chèque de caution de 150 € en cas de location de tenue.</li></ul>
+   </div>
   </div>
  </section>
  <section class="blk alt">
@@ -640,10 +647,15 @@ table.ect .ouv{display:flex;flex-direction:column;align-items:flex-start;gap:6px
    <h2>Tarifs 2026-2027</h2>
    <div class="price" id="tarifs"></div>
    <p style="margin-top:16px;font-size:.92rem">Les totaux ci-dessus additionnent cotisation club et licence FFE, pour faciliter la lecture. La cotisation comprend l'adhésion au club, la licence FFE et l'assurance FFE obligatoire.</p>
-   <p>Paiement : RIB communiqué par e-mail sur demande à <a href="mailto:escrime.thionville@dbmail.com">escrime.thionville@dbmail.com</a>. Le règlement peut être fait en quatre fois maximum (voir le <a href="#reglement-interieur">règlement intérieur</a>).</p>
+   <p>Paiement : chèque, espèces ou virement (RIB communiqué par e-mail sur demande à <a href="mailto:escrime.thionville@dbmail.com">escrime.thionville@dbmail.com</a>). Le règlement peut être fait en trois fois par chèques (voir le <a href="#reglement-interieur">règlement intérieur</a>).</p>
    <div class="note"><b>Certificat médical.</b> Pour les mineurs, un certificat n'est pas nécessaire sauf si une réponse du questionnaire de santé est « oui ». <a href="#reglementation">Voir les catégories d'âge</a>.</div>
   </div>
  </section>
+</div>
+
+<div class="page" id="p-inscription-en-ligne" data-title="Inscription en ligne">
+ <div class="pagehead"><div class="wrap"><h1>Inscription en ligne</h1><p>Saison 2026-2027. Remplissez les 5 étapes, puis imprimez votre dossier.</p></div></div>
+ <section class="blk"><div class="wrap" style="max-width:860px"><div id="ifm"></div></div></section>
 </div>
 
 <!-- COMPETITIONS -->
